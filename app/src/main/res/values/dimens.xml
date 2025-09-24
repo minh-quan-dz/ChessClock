@@ -1,0 +1,7 @@
+<resources>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="row_height_56">56dp</dimen>
+    <dimen name="swatch_40">40dp</dimen>
+    <dimen name="corner_28">28dp</dimen>
+    <dimen name="vertical_safe_base">12dp</dimen>
+</resources>

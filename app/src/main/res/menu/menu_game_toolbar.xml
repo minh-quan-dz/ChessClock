@@ -1,0 +1,35 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- DEPRECATED: No longer used after migrating to custom ImageButtons in toolbarGame. Safe to delete after confirming no code inflates this menu. -->
+    <item
+        android:id="@+id/action_reset"
+        android:icon="@drawable/ic_refresh"
+        android:title="Reset"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_play"
+        android:icon="@drawable/ic_play"
+        android:title="Play"
+        android:visible="true"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_pause"
+        android:icon="@drawable/ic_pause"
+        android:title="Pause"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_custom_time"
+        android:icon="@drawable/ic_clock_edit"
+        android:title="Custom"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_sound"
+        android:icon="@drawable/ic_volume_on"
+        android:title="Sound"
+        app:showAsAction="always" />
+</menu>

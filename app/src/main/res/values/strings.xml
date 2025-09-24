@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">Chess Clock</string>
+    <string name="adjust_time_title">Adjust Time</string>
+    <string name="hour">Hour</string>
+    <string name="minute">Minute</string>
+    <string name="second">Second</string>
+    <string name="cancel">Cancel</string>
+    <string name="save_time">Save</string>
+    <string name="adjust_time">Adjust Time</string>
+    <string name="time_controls">Time Controls</string>
+    <string name="new_custom_time">New Custom Time</string>
+    <string name="start">Start</string>
+    <string name="moves_count">Moves: %d</string>
+    <string name="presets">Presets</string>
+    <string name="btn_start">Start</string>
+    <string name="add_time">Add Time</string>
+    <string name="advanced_mode">Advanced Mode</string>
+    <string name="back">Back</string>
+    <string name="custom_time_title">Custom Time</string>
+    <string name="delay_bronstein">Bronstein Delay</string>
+    <string name="edit">Edit</string>
+    <string name="fullscreen_toggle">Fullscreen Toggle</string>
+    <string name="game_in_time">Game in Time</string>
+    <string name="increment_fischer">Fischer Increment</string>
+    <string name="minutes">Minutes</string>
+    <string name="moves">Moves</string>
+    <string name="moves_in_time">Moves in Time</string>
+    <string name="no">No</string>
+    <string name="ok">OK</string>
+    <string name="pause">Pause</string>
+    <string name="player_one">Player One</string>
+    <string name="player_two">Player Two</string>
+    <string name="reset">Reset</string>
+    <string name="restore_defaults">Restore Defaults</string>
+    <string name="resume">Resume</string>
+    <string name="save">Save</string>
+    <string name="seconds">Seconds</string>
+    <string name="setting">Setting</string>
+    <string name="settings_title">Settings</string>
+    <string name="sound">Sound</string>
+    <string name="sound_toggle">Sound Toggle</string>
+    <string name="stage">Stage</string>
+    <string name="stage_add">Add Stage</string>
+    <string name="tap_to_start">Tap to Start</string>
+    <string name="theme_color">Theme Color</string>
+    <string name="time_controls_title">Time Controls</string>
+    <string name="time_summary">Time Summary</string>
+    <string name="txt_empty">Empty</string>
+    <string name="yes">Yes</string>
+    <string name="name">Name</string>
+    <string name="time">Time</string>
+    <string name="title">Default Title</string>
+    <string name="subtitle">Default Subtitle</string>
+    <string name="preset_details">%d min | %d sec</string>
+    <string name="delete">Delete</string>
+    <string name="app_settings_title">App Settings</string>
+    <string name="play">Play</string>
+    <string name="custom_time">Custom Time</string>
+    <string name="reset_confirm">Reset the clock?</string>
+    <string-array name="swatch_names">
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Orange</item>
+        <item>Teal</item>
+        <item>Khaki</item>
+        <item>Salmon</item>
+    </string-array>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/app_nav"
+    app:startDestination="@id/gameFragment">
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.example.chessclock.ui.game.GameFragment"
+        android:label="Game"
+        tools:layout="@layout/empty_view">
+        <action
+            android:id="@+id/action_game_to_timeControls"
+            app:destination="@id/timeControlsFragment" />
+        <action
+            android:id="@+id/action_game_to_customTime"
+            app:destination="@id/customTimeEditorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/timeControlsFragment"
+        android:name="com.example.chessclock.ui.time.TimeControlsFragment"
+        android:label="Time Controls"
+        tools:layout="@layout/empty_view">
+        <action
+            android:id="@+id/action_timeControls_to_customTimeEditor"
+            app:destination="@id/customTimeEditorFragment" />
+        <action
+            android:id="@+id/action_timeControls_to_timeSettings"
+            app:destination="@id/timeSettingsFragment" />
+        <action
+            android:id="@+id/action_timeControls_to_appSettings"
+            app:destination="@id/appSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/customTimeEditorFragment"
+        android:name="com.example.chessclock.ui.time.editor.CustomTimeEditorFragment"
+        android:label="Custom Time Editor"
+        tools:layout="@layout/empty_view">
+        <action
+            android:id="@+id/action_customTimeEditor_to_timeControls"
+            app:destination="@id/timeControlsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/timeSettingsFragment"
+        android:name="com.example.chessclock.ui.time.TimeSettingsFragment"
+        android:label="Time Settings"
+        tools:layout="@layout/empty_view" />
+
+    <fragment
+        android:id="@+id/appSettingsFragment"
+        android:name="com.example.chessclock.ui.settings.AppSettingsFragment"
+        android:label="App Settings"
+        tools:layout="@layout/empty_view" />
+
+    <fragment
+        android:id="@+id/customTimeFragment"
+        android:name="com.example.chessclock.ui.time.CustomTimeFragment"
+        android:label="Custom Time"
+        tools:layout="@layout/fragment_custom_time" />
+</navigation>

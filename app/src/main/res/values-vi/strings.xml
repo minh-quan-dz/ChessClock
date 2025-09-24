@@ -1,0 +1,47 @@
+<resources>
+    <!-- ENGLISH-ONLY MODE: Vietnamese localization intentionally replaced with English to remove Vietnamese text. -->
+    <string name="app_name">Chess Clock</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="back">Back</string>
+
+    <string name="moves">Moves: %1$d</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+    <string name="add_time">Add Time</string>
+    <string name="sound">Sound</string>
+    <string name="player_one">PLAYER ONE</string>
+    <string name="player_two">PLAYER TWO</string>
+    <string name="tap_to_start">Tap Start to play</string>
+    <string name="time_summary">%1$d min | %2$d sec</string>
+
+    <string name="time_controls_title">Time Controls</string>
+    <string name="new_custom_time">New Custom Time</string>
+    <string name="btn_start">Start</string>
+
+    <string name="custom_time_title">Custom Time</string>
+    <string name="stage_add">Add Stage</string>
+    <string name="stage">Stage %1$d</string>
+    <string name="minutes">Minutes</string>
+    <string name="seconds">Seconds</string>
+    <string name="increment_fischer">Fischer (increment)</string>
+    <string name="delay_bronstein">Bronstein (delay)</string>
+    <string name="moves_in_time">%1$d moves in %2$s</string>
+    <string name="game_in_time">Game in %1$s</string>
+    <string name="advanced_mode">Advanced Mode</string>
+
+    <string name="settings_title">App Settings</string>
+    <string name="theme_color">Theme Color</string>
+    <string name="sound_toggle">Sound</string>
+    <string name="fullscreen_toggle">Fullscreen</string>
+    <string name="restore_defaults">Restore default time settings</string>
+
+    <string name="setting">@string/settings_title</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="txt_empty" />
+</resources>

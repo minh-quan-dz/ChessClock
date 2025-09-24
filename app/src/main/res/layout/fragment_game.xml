@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <FrameLayout
+        android:id="@+id/panelTop"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:rotation="180"
+        android:background="@drawable/panel_bg_selector"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/toolbarGame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Top dots container -->
+        <LinearLayout
+            android:id="@+id/dotsTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvTopMoves"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="8dp"
+            android:text="Moves: 0"
+            android:textColor="@color/cc_text_dark"
+            android:textSize="20sp"  />
+
+        <TextView
+            android:id="@+id/tvTopTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="25dp"
+            android:fontFamily="@font/font_semi_bold"
+            android:text="00:00"
+            android:textColor="@drawable/time_text_selector"
+            android:textSize="130sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnAdjustTop"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="250dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/adjust_time"
+            android:elevation="8dp"
+            android:focusable="true"
+            android:src="@drawable/ic_tune"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvTopPreset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="8dp"
+            android:text="3 min | 2 sec"
+            android:textColor="@color/cc_text_dark"
+            android:textSize="20sp" />
+
+        <View
+            android:id="@+id/overlayTop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/cc_bg_gray"
+            android:alpha="0.5"
+            android:visibility="gone"
+            android:clickable="false"
+            android:focusable="false" />
+    </FrameLayout>
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarGame"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="@color/cc_toolbar_dark"
+        app:titleTextColor="@color/cc_white"
+        app:navigationIconTint="@color/cc_white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/panelTop"
+        app:layout_constraintBottom_toTopOf="@id/panelBottom">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <LinearLayout
+                android:id="@+id/groupLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnReset"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/reset"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_refresh" />
+
+                <ImageButton
+                    android:id="@+id/btnPlay"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    android:contentDescription="@string/play"
+                    android:src="@drawable/ic_play" />
+
+                <ImageButton
+                    android:id="@+id/btnPause"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    android:contentDescription="@string/pause"
+                    android:src="@drawable/ic_pause"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/groupRight"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnCustom"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    android:contentDescription="@string/custom_time"
+                    android:src="@drawable/ic_clock_edit" />
+
+                <ImageButton
+                    android:id="@+id/btnSound"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    android:contentDescription="@string/sound_toggle"
+                    android:src="@drawable/ic_volume_on" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <FrameLayout
+        android:id="@+id/panelBottom"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/panel_bg_selector"
+        app:layout_constraintTop_toBottomOf="@id/toolbarGame"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Bottom dots container -->
+        <LinearLayout
+            android:id="@+id/dotsBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvBottomMoves"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="8dp"
+            android:text="Moves: 0"
+            android:textColor="@color/cc_text_dark"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tvBottomTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="25dp"
+            android:fontFamily="@font/font_semi_bold"
+            android:text="00:00"
+            android:textColor="@drawable/time_text_selector"
+            android:textSize="130sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnAdjustBottom"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="250dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/adjust_time"
+            android:elevation="8dp"
+            android:focusable="true"
+            android:src="@drawable/ic_tune"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvBottomPreset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="16dp"
+            android:text="3 min | 2 sec"
+            android:textColor="@color/cc_text_dark"
+            android:textSize="20sp" />
+
+        <View
+            android:id="@+id/overlayBottom"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/cc_bg_gray"
+            android:alpha="0.5"
+            android:visibility="gone"
+            android:clickable="false"
+            android:focusable="false" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
