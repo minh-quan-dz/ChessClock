@@ -43,6 +43,7 @@ class AppSettingsFragment : Fragment() {
         setupSwatches()
         setupSwitches()
         setupRestoreButton()
+        setupCharacterSelection()
         applySelection(store.getThemeIndex(), initial = true)
     }
 
@@ -130,6 +131,12 @@ class AppSettingsFragment : Fragment() {
         binding.btnRestoreDefaults.setOnClickListener {
             TimePresetStore(requireContext()).restoreDefaults()
             Toast.makeText(requireContext(), getString(R.string.restore_defaults), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun setupCharacterSelection() {
+        binding.rowCharacterSelect.setOnClickListener {
+            findNavController().navigate(R.id.action_appSettings_to_characterSelect)
         }
     }
 

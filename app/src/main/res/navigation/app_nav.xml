@@ -3,7 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/app_nav"
-    app:startDestination="@id/gameFragment">
+    app:startDestination="@id/startChooserFragment">
+
+    <fragment
+        android:id="@+id/startChooserFragment"
+        android:name="com.example.chessclock.ui.start.StartChooserFragment"
+        android:label="Choose Style"
+        tools:layout="@layout/fragment_start_chooser">
+        <action
+            android:id="@+id/action_start_to_default"
+            app:destination="@id/gameFragment" />
+        <action
+            android:id="@+id/action_start_to_anime"
+            app:destination="@id/animeGameFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/gameFragment"
@@ -15,6 +28,19 @@
             app:destination="@id/timeControlsFragment" />
         <action
             android:id="@+id/action_game_to_customTime"
+            app:destination="@id/customTimeEditorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/animeGameFragment"
+        android:name="com.example.chessclock.ui.game.AnimeGameFragment"
+        android:label="Anime Game"
+        tools:layout="@layout/fragment_anime_game">
+        <action
+            android:id="@+id/action_animeGame_to_timeControls"
+            app:destination="@id/timeControlsFragment" />
+        <action
+            android:id="@+id/action_animeGame_to_customTime"
             app:destination="@id/customTimeEditorFragment" />
     </fragment>
 
@@ -54,7 +80,17 @@
         android:id="@+id/appSettingsFragment"
         android:name="com.example.chessclock.ui.settings.AppSettingsFragment"
         android:label="App Settings"
-        tools:layout="@layout/empty_view" />
+        tools:layout="@layout/empty_view">
+        <action
+            android:id="@+id/action_appSettings_to_characterSelect"
+            app:destination="@id/characterSelectFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/characterSelectFragment"
+        android:name="com.example.chessclock.ui.game.anime.CharacterSelectFragment"
+        android:label="@string/character_select_title"
+        tools:layout="@layout/fragment_character_select" />
 
     <fragment
         android:id="@+id/customTimeFragment"

@@ -3,6 +3,7 @@ package com.example.chessclock.ui.time
 import androidx.lifecycle.ViewModel
 import com.example.chessclock.data.model.TimeStage
 import com.example.chessclock.data.model.IncrementType
+import com.example.chessclock.data.model.TimePreset
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -115,6 +116,56 @@ class CustomTimeViewModel : ViewModel() {
                 // turning off: if B empty, seed from A
                 val bList = if (st.stagesB.isEmpty()) deepCopyStages(st.stagesA) else ensureFinalStageLast(st.stagesB.toMutableList())
                 st.copy(sameAsPlayerOne = false, stagesB = bList)
+            }
+        }
+    }
+
+    /** Preload full state from an existing preset for editing. */
+    fun loadFromPreset(preset: TimePreset) {
+        val isAdv = preset.advanced
+        if (!isAdv) {
+            val shared = preset.sharedStages ?: emptyList()
+            val first = shared.firstOrNull()
+            val baseMin = first?.baseMinutes ?: 0
+            val baseSec = first?.baseSeconds ?: 0
+            val incSec = first?.incrementSeconds ?: preset.incrementSeconds
+            _state.update {
+                it.copy(
+                    name = preset.name,
+                    timeMin = baseMin,
+                    timeSec = baseSec,
+                    incMin = incSec / 60,
+                    incSec = incSec % 60,
+                    advanced = false,
+                    sameAsPlayerOne = true,
+                    sharedStages = ensureFinalStageLast(shared.toMutableList()),
+                    stagesA = emptyList(),
+                    stagesB = emptyList(),
+                    currentAdvancedPlayer = Player.A
+                )
+            }
+        } else {
+            val a = preset.stagesA ?: emptyList()
+            val b = if (preset.sameAsPlayerOne) a else (preset.stagesB ?: emptyList())
+            val first = a.firstOrNull()
+            val baseMin = first?.baseMinutes ?: 0
+            val baseSec = first?.baseSeconds ?: 0
+            val incSec = first?.incrementSeconds ?: preset.incrementSeconds
+            val bList = if (preset.sameAsPlayerOne) deepCopyStages(a) else ensureFinalStageLast(b.toMutableList())
+            _state.update {
+                it.copy(
+                    name = preset.name,
+                    timeMin = baseMin,
+                    timeSec = baseSec,
+                    incMin = incSec / 60,
+                    incSec = incSec % 60,
+                    advanced = true,
+                    sameAsPlayerOne = preset.sameAsPlayerOne,
+                    sharedStages = emptyList(),
+                    stagesA = ensureFinalStageLast(a.toMutableList()),
+                    stagesB = bList,
+                    currentAdvancedPlayer = Player.A
+                )
             }
         }
     }

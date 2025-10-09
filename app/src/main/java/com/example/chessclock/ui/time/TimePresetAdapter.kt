@@ -97,7 +97,7 @@ class TimePresetAdapter(
             onStartDrag: () -> Unit
         ) {
             title.text = preset.name
-            subtitle.text = itemView.context.getString(R.string.preset_details, preset.minutes, preset.incrementSeconds)
+            subtitle.text = buildSummary(preset)
             if (mode == Mode.NORMAL) {
                 radioButton.visibility = View.VISIBLE
                 checkBox.visibility = View.GONE
@@ -120,6 +120,54 @@ class TimePresetAdapter(
                 }
                 itemView.setOnLongClickListener { onStartDrag(); true }
                 btnEdit.setOnClickListener { onEditClick() }
+            }
+        }
+
+        private fun buildSummary(p: TimePreset): CharSequence {
+            fun fmtTime(min: Int, sec: Int): String = if (sec > 0) "${min}m ${sec}s" else "${min}m"
+            fun fmtInc(type: com.example.chessclock.data.model.IncrementType?, sec: Int): String {
+                if (sec <= 0) return ""
+                return when (type) {
+                    com.example.chessclock.data.model.IncrementType.DELAY -> " • delay ${sec}s"
+                    com.example.chessclock.data.model.IncrementType.BRONSTEIN -> " • bron ${sec}s"
+                    com.example.chessclock.data.model.IncrementType.FISCHER -> " • +${sec}s"
+                    else -> " • +${sec}s"
+                }
+            }
+            return if (!p.advanced) {
+                val st = p.sharedStages?.firstOrNull()
+                if (st != null) {
+                    val base = fmtTime(st.baseMinutes, st.baseSeconds)
+                    val inc = fmtInc(st.incrementType, st.incrementSeconds)
+                    "$base$inc"
+                } else {
+                    // Fallback legacy formatting
+                    itemView.context.getString(R.string.preset_details, p.minutes, p.incrementSeconds)
+                }
+            } else {
+                if (p.sameAsPlayerOne) {
+                    val a = p.stagesA?.firstOrNull()
+                    if (a != null) {
+                        val base = fmtTime(a.baseMinutes, a.baseSeconds)
+                        val inc = fmtInc(a.incrementType, a.incrementSeconds)
+                        "A/B: $base$inc"
+                    } else {
+                        "Advanced"
+                    }
+                } else {
+                    val a = p.stagesA?.firstOrNull()
+                    val b = p.stagesB?.firstOrNull()
+                    when {
+                        a != null && b != null -> {
+                            val baseA = fmtTime(a.baseMinutes, a.baseSeconds)
+                            val baseB = fmtTime(b.baseMinutes, b.baseSeconds)
+                            "A: $baseA • B: $baseB"
+                        }
+                        a != null -> "A: ${fmtTime(a.baseMinutes, a.baseSeconds)}"
+                        b != null -> "B: ${fmtTime(b.baseMinutes, b.baseSeconds)}"
+                        else -> "Advanced"
+                    }
+                }
             }
         }
     }

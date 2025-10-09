@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.chessclock.R
+import com.google.android.material.appbar.MaterialToolbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -44,6 +45,12 @@ class CustomTimeEditorFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val id = arguments?.getString("id")
         vm.load(id)
+
+        // Try wire back navigation if a toolbar exists in provided layout
+        (view.findViewById<View>(resources.getIdentifier("toolbar", "id", requireContext().packageName)) as? MaterialToolbar)?.let { tb ->
+            tb.setNavigationIcon(R.drawable.ic_arrow_back_24)
+            tb.setNavigationOnClickListener { findNavController().navigateUp() }
+        }
 
         bindViews(view)
         bindActions(view)
@@ -107,6 +114,20 @@ class CustomTimeEditorFragment : Fragment() {
         return LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             val pad = (16 * resources.displayMetrics.density).toInt()
+
+            // Top toolbar with back button
+            val toolbar = MaterialToolbar(ctx).apply {
+                setBackgroundColor(resources.getColor(R.color.cc_toolbar_dark, ctx.theme))
+                setTitle(R.string.custom_time_title)
+                setTitleTextColor(resources.getColor(R.color.cc_white, ctx.theme))
+                setNavigationIcon(R.drawable.ic_arrow_back_24)
+                setNavigationOnClickListener { findNavController().navigateUp() }
+            }
+            addView(toolbar, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                (56 * resources.displayMetrics.density).toInt()
+            ))
+
             setPadding(pad, pad, pad, pad)
             nameEt = EditText(ctx).also { it.hint = "Name"; addView(it) }
             minutesEt = EditText(ctx).also { it.hint = "Minutes"; it.inputType = InputType.TYPE_CLASS_NUMBER; addView(it) }
@@ -129,4 +150,3 @@ class CustomTimeEditorFragment : Fragment() {
         return null
     }
 }
-

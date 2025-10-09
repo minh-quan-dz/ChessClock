@@ -57,6 +57,31 @@
     <string name="play">Play</string>
     <string name="custom_time">Custom Time</string>
     <string name="reset_confirm">Reset the clock?</string>
+
+    <!-- Clock Style Chooser Strings (English) -->
+    <string name="choose_style_title">Choose clock style</string>
+    <string name="clock_style_default">Default Clock</string>
+    <string name="clock_style_default_desc">Classic minimal, stable UI</string>
+    <string name="clock_style_anime">Anime Clock</string>
+    <string name="clock_style_anime_desc">Anime characters, animations &amp; sounds</string>
+    <string name="remember_choice">Remember my choice</string>
+
+    <!-- Anime Character Names (English) -->
+    <string name="character_knight">Knight</string>
+    <string name="character_assassin">Shadow Assassin</string>
+    <string name="character_mage">Crystal Mage</string>
+    <string name="character_warrior">Thunder Warrior</string>
+
+    <!-- Character Selection Screen (English) -->
+    <string name="character_select_title">Select Characters</string>
+    <string name="btn_set_top">Set TOP</string>
+    <string name="btn_set_bottom">Set BOTTOM</string>
+    <string name="current_top_character">TOP Player: %s</string>
+    <string name="current_bottom_character">BOTTOM Player: %s</string>
+    <string name="character_set_top">TOP set to %s</string>
+    <string name="character_set_bottom">BOTTOM set to %s</string>
+    <string name="choose_characters">Choose Characters</string>
+
     <string-array name="swatch_names">
         <item>Green</item>
         <item>Blue</item>

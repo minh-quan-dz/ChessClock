@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.NumberPicker
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -14,6 +17,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.NavigationUI
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.chessclock.R
@@ -22,6 +26,7 @@ import com.example.chessclock.databinding.FragmentCustomTimeBinding
 import com.example.chessclock.ui.game.GameViewModel
 import com.example.chessclock.data.model.TimeStage
 import com.example.chessclock.data.model.IncrementType
+import com.example.chessclock.ui.settings.SettingsStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -45,6 +50,9 @@ class CustomTimeFragment : Fragment() {
     private var sameAsPlayerOne: Boolean = true
     private var editingPlayer: Player = Player.A
 
+    private var insetsController: WindowInsetsControllerCompat? = null
+    private lateinit var settingsStore: SettingsStore
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCustomTimeBinding.inflate(inflater, container, false)
         return binding.root
@@ -52,8 +60,20 @@ class CustomTimeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // Toolbar back
+        val nav = findNavController()
+        NavigationUI.setupWithNavController(binding.toolbarCustom, nav)
         binding.toolbarCustom.setNavigationIcon(R.drawable.ic_arrow_back_24)
-        binding.toolbarCustom.setNavigationOnClickListener { findNavController().popBackStack() }
+        binding.toolbarCustom.setNavigationOnClickListener {
+            Log.d("NAV", "CustomTime toolbar back clicked")
+            val popped = runCatching { nav.popBackStack() }.getOrElse { false }
+            if (!popped) requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
+
+        settingsStore = SettingsStore(requireContext())
+
+        // Apply consistent top/bottom spacing with system bars (same as other screens)
+        applyResponsiveVerticalPadding()
+
         // Dev long-press to run verification (debug only)
         binding.toolbarCustom.setOnLongClickListener {
             runDevVerification()
@@ -127,13 +147,27 @@ class CustomTimeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             vm.state.collectLatest { st ->
                 binding.btnSave.isEnabled = st.isValid
-                // Keep switch in sync (avoid loop by checking)
+
+                // Reflect name into EditText if changed (avoid loop)
+                val currentName = binding.etName.text?.toString() ?: ""
+                if (currentName != st.name) binding.etName.setText(st.name)
+
+                // Keep switch in sync
                 if (binding.switchAdvanced.isChecked != st.advanced) {
                     binding.switchAdvanced.isChecked = st.advanced
                 }
                 binding.groupShared.isVisible = !st.advanced
                 binding.groupAdvanced.isVisible = st.advanced
-                // When advanced, toggle player two editor visibility based on flag
+
+                // When not advanced, mirror time/inc pickers from state so edit opens prefilled
+                if (!st.advanced) {
+                    if (binding.npTimeMin.value != st.timeMin) binding.npTimeMin.value = st.timeMin.coerceIn(0, 59)
+                    if (binding.npTimeSec.value != st.timeSec) binding.npTimeSec.value = st.timeSec.coerceIn(0, 59)
+                    if (binding.npIncMin.value != st.incMin) binding.npIncMin.value = st.incMin.coerceIn(0, 59)
+                    if (binding.npIncSec.value != st.incSec) binding.npIncSec.value = st.incSec.coerceIn(0, 59)
+                }
+
+                // Advanced-specific: toggle player two editor visibility based on flag
                 if (st.advanced) {
                     binding.groupPlayerTwoEditor?.isVisible = !sameAsPlayerOne
                     binding.switchSameAsP1?.isVisible = true
@@ -141,6 +175,7 @@ class CustomTimeFragment : Fragment() {
                     binding.groupPlayerTwoEditor?.isGone = true
                     binding.switchSameAsP1?.isGone = true
                 }
+
                 val listToShow = if (st.advanced) {
                     if (st.currentAdvancedPlayer == Player.A) st.stagesA else st.stagesB
                 } else st.sharedStages
@@ -155,23 +190,38 @@ class CustomTimeFragment : Fragment() {
         arguments?.let { b ->
             if (b.containsKey("editIndex")) {
                 editIndex = b.getInt("editIndex")
-                val minutes = b.getInt("editMinutes")
-                val inc = b.getInt("editIncrement")
-                val name = b.getString("editName").orEmpty()
-                val adv = b.getBoolean("editAdvanced", false)
-                val preset = timeControlsVm.current()
-                sameAsPlayerOne = preset?.sameAsPlayerOne ?: true
-                binding.switchSameAsP1?.isChecked = sameAsPlayerOne
-                binding.npTimeMin.value = minutes.coerceIn(0, 59)
-                binding.npTimeSec.value = 0
-                binding.npIncMin.value = (inc / 60).coerceIn(0, 59)
-                binding.npIncSec.value = (inc % 60).coerceIn(0, 59)
-                binding.switchAdvanced.isChecked = adv
-                vm.setName(name)
-                vm.setTime(binding.npTimeMin.value, binding.npTimeSec.value)
-                vm.setInc(binding.npIncMin.value, binding.npIncSec.value)
-                vm.setAdvanced(adv)
-                binding.btnSave.text = getString(R.string.save)
+                val idx = editIndex!!
+                // Try get preset from VM first; fallback to store
+                val presetFromVm = timeControlsVm.presets.value.getOrNull(idx)
+                val preset = presetFromVm ?: runCatching { TimePresetStore(requireContext()).loadByIndex(idx) }.getOrNull()
+
+                if (preset != null) {
+                    sameAsPlayerOne = if (preset.advanced) preset.sameAsPlayerOne else true
+                    vm.loadFromPreset(preset)
+                    // Reflect switches immediately; collectors will render lists
+                    binding.switchAdvanced.isChecked = preset.advanced
+                    binding.switchSameAsP1?.isChecked = sameAsPlayerOne
+                    binding.btnSave.text = getString(R.string.save)
+                } else {
+                    // Fallback legacy path (minutes/inc/name) if preset not found
+                    val minutes = b.getInt("editMinutes")
+                    val inc = b.getInt("editIncrement")
+                    val name = b.getString("editName").orEmpty()
+                    val adv = b.getBoolean("editAdvanced", false)
+                    val pNow = timeControlsVm.current()
+                    sameAsPlayerOne = pNow?.sameAsPlayerOne ?: true
+                    binding.switchSameAsP1?.isChecked = sameAsPlayerOne
+                    binding.npTimeMin.value = minutes.coerceIn(0, 59)
+                    binding.npTimeSec.value = 0
+                    binding.npIncMin.value = (inc / 60).coerceIn(0, 59)
+                    binding.npIncSec.value = (inc % 60).coerceIn(0, 59)
+                    binding.switchAdvanced.isChecked = adv
+                    vm.setName(name)
+                    vm.setTime(binding.npTimeMin.value, binding.npTimeSec.value)
+                    vm.setInc(binding.npIncMin.value, binding.npIncSec.value)
+                    vm.setAdvanced(adv)
+                    binding.btnSave.text = getString(R.string.save)
+                }
             }
         }
 
@@ -458,6 +508,40 @@ class CustomTimeFragment : Fragment() {
         val loaded = store.loadCustomConfig(idx)
         Log.d("VERIFY", "advanced=${loaded?.advanced} sameAs=${loaded?.sameAsPlayerOne} shared=${loaded?.sharedStages?.size} A=${loaded?.stagesA?.size} B=${loaded?.stagesB?.size}")
         Toast.makeText(requireContext(), "Verify logged", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (this::settingsStore.isInitialized && settingsStore.isFullscreenEnabled()) enterImmersive() else exitImmersive()
+    }
+
+    override fun onStop() {
+        exitImmersive()
+        super.onStop()
+    }
+
+    private fun enterImmersive() {
+        val window = activity?.window ?: return
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+        insetsController = controller
+    }
+
+    private fun exitImmersive() {
+        val window = activity?.window ?: return
+        val controller = insetsController ?: WindowInsetsControllerCompat(window, window.decorView)
+        controller.show(WindowInsetsCompat.Type.systemBars())
+    }
+
+    private fun applyResponsiveVerticalPadding() {
+        val base = resources.getDimensionPixelSize(R.dimen.vertical_safe_base)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val sys = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(v.paddingLeft, base + sys.top, v.paddingRight, base + sys.bottom)
+            insets
+        }
+        binding.root.requestApplyInsets()
     }
 
     override fun onDestroyView() {

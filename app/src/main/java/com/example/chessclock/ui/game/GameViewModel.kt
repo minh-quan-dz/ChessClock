@@ -51,6 +51,9 @@ class GameViewModel : ViewModel() {
     private var initialTopMillis: Long = 3 * 60_000L
     private var initialBottomMillis: Long = 3 * 60_000L
 
+    private var initialized: Boolean = false
+    fun isInitialized(): Boolean = initialized
+
     /** Public API to apply a full TimePreset (multi-stage aware). */
     fun setFromTimePreset(preset: TimePreset) {
         if (!preset.advanced) {
@@ -137,6 +140,7 @@ class GameViewModel : ViewModel() {
                 bottomDelayLeftMillis = delayB
             )
         }
+        initialized = true
         stop()
     }
 

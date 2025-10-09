@@ -44,4 +44,28 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="txt_empty" />
+
+    <!-- Clock Style Chooser Strings (Vietnamese) -->
+    <string name="choose_style_title">Chọn kiểu đồng hồ</string>
+    <string name="clock_style_default">Default Clock</string>
+    <string name="clock_style_default_desc">Giao diện mặc định, tối giản, ổn định</string>
+    <string name="clock_style_anime">Anime Clock</string>
+    <string name="clock_style_anime_desc">Nhân vật anime, animation &amp; âm thanh</string>
+    <string name="remember_choice">Nhớ lựa chọn của tôi</string>
+
+    <!-- Anime Character Names (Vietnamese) -->
+    <string name="character_knight">Hiệp Sĩ</string>
+    <string name="character_assassin">Sát Thủ Bóng Tối</string>
+    <string name="character_mage">Pháp Sư Pha Lê</string>
+    <string name="character_warrior">Chiến Binh Sấm Sét</string>
+
+    <!-- Character Selection Screen (Vietnamese) -->
+    <string name="character_select_title">Chọn Nhân Vật</string>
+    <string name="btn_set_top">Đặt TOP</string>
+    <string name="btn_set_bottom">Đặt BOTTOM</string>
+    <string name="current_top_character">Người chơi TOP: %s</string>
+    <string name="current_bottom_character">Người chơi BOTTOM: %s</string>
+    <string name="character_set_top">TOP đã chọn %s</string>
+    <string name="character_set_bottom">BOTTOM đã chọn %s</string>
+    <string name="choose_characters">Chọn Nhân Vật</string>
 </resources>

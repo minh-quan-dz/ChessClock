@@ -34,6 +34,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.util.TypedValue
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class GameFragment : Fragment(R.layout.fragment_game) {
     private var _binding: FragmentGameBinding? = null
@@ -59,13 +61,15 @@ class GameFragment : Fragment(R.layout.fragment_game) {
     private var lightLoadedA = false
     private var lightLoadedB = false
 
+    private var insetsController: WindowInsetsControllerCompat? = null
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentGameBinding.bind(view)
         settingsStore = SettingsStore(requireContext())
 
-        // START path: resolve active preset (ID preferred, fallback to legacy index) and feed engine (ViewModel stages)
-        run {
+        // Initialize from preset only once. If already initialized, keep current state intact.
+        if (!vm.isInitialized()) {
             val store = TimePresetStore(requireContext())
             Log.d("PRESET_DUMP", store.debugDumpAll())
             val id = store.getActivePresetId()
@@ -85,6 +89,8 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                     Log.d("START", "engine feed → " + (if (!p.advanced) "shared→A,B" else if (p.sameAsPlayerOne) "A→A,B" else "A→A,B→B"))
                 }
             }
+        } else {
+            Log.d("START", "skip re-init: GameViewModel already initialized")
         }
 
         applyResponsiveVerticalPadding()
@@ -532,6 +538,34 @@ class GameFragment : Fragment(R.layout.fragment_game) {
             .setPositiveButton(R.string.yes) { _, _ -> vm.reset() }
             .setNegativeButton(R.string.no, null)
             .show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        enterImmersive()
+    }
+
+    override fun onStop() {
+        // Restore bars when leaving Game
+        exitImmersive()
+        super.onStop()
+    }
+
+    private fun enterImmersive() {
+        val window = activity?.window ?: return
+        // Edge-to-edge already enabled in MainActivity; just hide bars here
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+        insetsController = controller
+    }
+
+    private fun exitImmersive() {
+        val controller = insetsController ?: run {
+            val window = activity?.window ?: return
+            WindowInsetsControllerCompat(window, window.decorView)
+        }
+        controller.show(WindowInsetsCompat.Type.systemBars())
     }
 
     override fun onDestroyView() {
