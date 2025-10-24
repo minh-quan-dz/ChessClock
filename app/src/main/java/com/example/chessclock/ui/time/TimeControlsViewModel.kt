@@ -12,7 +12,18 @@ import android.util.Log
 
 class TimeControlsViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val store = TimePresetStore(app)
+    private val store: TimePresetStore
+
+    init {
+        Log.d("TimeControlsViewModel", "Initializing ViewModel...")
+        try {
+            store = TimePresetStore(app)
+            Log.d("TimeControlsViewModel", "TimePresetStore initialized successfully")
+        } catch (e: Exception) {
+            Log.e("TimeControlsViewModel", "FATAL: Failed to initialize TimePresetStore", e)
+            throw e
+        }
+    }
 
     private val _presets = MutableStateFlow<List<TimePreset>>(emptyList())
     val presets: StateFlow<List<TimePreset>> = _presets
@@ -27,7 +38,16 @@ class TimeControlsViewModel(app: Application) : AndroidViewModel(app) {
     val checked: StateFlow<Set<Int>> = _checked
 
     fun reload() {
-        viewModelScope.launch { _presets.value = store.loadPresets() }
+        viewModelScope.launch {
+            try {
+                Log.d("TimeControlsViewModel", "Starting to load presets...")
+                _presets.value = store.loadPresets()
+                Log.d("TimeControlsViewModel", "Loaded ${_presets.value.size} presets successfully")
+            } catch (e: Exception) {
+                Log.e("TimeControlsViewModel", "Error loading presets", e)
+                _presets.value = emptyList()
+            }
+        }
     }
 
     fun select(index: Int) { _selectedIndex.value = index }

@@ -20,7 +20,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.chessclock.R
 import com.example.chessclock.databinding.FragmentTimeControlsBinding
-import com.example.chessclock.ui.game.GameViewModel
+import com.example.chessclock.ui.viewmodels.GameViewModel
 import com.example.chessclock.ui.settings.SettingsStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.collectLatest
@@ -45,234 +45,304 @@ class TimeControlsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentTimeControlsBinding.inflate(inflater, container, false)
-        return binding.root
+        Log.d("TimeControlsFragment", "onCreateView: starting to inflate layout")
+        try {
+            _binding = FragmentTimeControlsBinding.inflate(inflater, container, false)
+            Log.d("TimeControlsFragment", "onCreateView: layout inflated successfully")
+
+            Log.d("TimeControlsFragment", "onCreateView: About to access TimeControlsViewModel...")
+            val testVm = vm // Force ViewModel initialization here
+            Log.d("TimeControlsFragment", "onCreateView: TimeControlsViewModel accessed successfully")
+
+            Log.d("TimeControlsFragment", "onCreateView: About to access GameViewModel...")
+            val testGameVm = gameVm // Force GameViewModel initialization here
+            Log.d("TimeControlsFragment", "onCreateView: GameViewModel accessed successfully")
+
+            Log.d("TimeControlsFragment", "onCreateView: About to return binding.root")
+            return binding.root
+        } catch (e: Exception) {
+            Log.e("TimeControlsFragment", "onCreateView: FATAL error", e)
+            // Print full stack trace
+            e.printStackTrace()
+            throw e
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        Log.d("TimeControlsFragment", "onViewCreated: START")
         super.onViewCreated(view, savedInstanceState)
+        Log.d("TimeControlsFragment", "onViewCreated: after super.onViewCreated")
 
-        settingsStore = SettingsStore(requireContext())
+        try {
+            Log.d("TimeControlsFragment", "onViewCreated: about to init settingsStore")
+            settingsStore = SettingsStore(requireContext())
+            Log.d("TimeControlsFragment", "onViewCreated: settingsStore initialized")
 
-        // Add back navigation to toolbar
-        binding.toolbarTimeControls.setNavigationIcon(R.drawable.ic_arrow_back_24)
-        binding.toolbarTimeControls.setNavigationOnClickListener { findNavController().navigateUp() }
+            // Setup toolbar with navigation icon and menu
+            Log.d("TimeControlsFragment", "onViewCreated: setting up toolbar")
+            binding.toolbarTimeControls.setNavigationIcon(R.drawable.ic_back_arrow)
+            binding.toolbarTimeControls.setNavigationOnClickListener { findNavController().navigateUp() }
+            binding.toolbarTimeControls.inflateMenu(R.menu.menu_custom_toolbar)
+            Log.d("TimeControlsFragment", "onViewCreated: toolbar setup complete")
 
-        applyResponsiveVerticalPadding()
+            applyResponsiveVerticalPadding()
+            Log.d("TimeControlsFragment", "onViewCreated: vertical padding applied")
 
-        adapter = TimePresetAdapter(
-            onSelect = { index ->
-                vm.select(index)
-                val list = vm.presets.value
-                if (index in list.indices) {
-                    val p = list[index]
-                    // Keep logs for debugging, but DO NOT mutate GameViewModel here.
-                    runCatching {
-                        val store = TimePresetStore(requireContext())
-                        val raw = store.dumpPresetRaw(index)
-                        Log.d("PRESET_RAW", raw)
+            adapter = TimePresetAdapter(
+                onSelect = { index ->
+                    vm.select(index)
+                    val list = vm.presets.value
+                    if (index in list.indices) {
+                        val p = list[index]
+                        // Keep logs for debugging, but DO NOT mutate GameViewModel here.
+                        runCatching {
+                            val store = TimePresetStore(requireContext())
+                            val raw = store.dumpPresetRaw(index)
+                            Log.d("PRESET_RAW", raw)
+                        }
+                        Log.d(
+                            "START",
+                            "(preview select only) activeIndex=$index advanced=${p.advanced} sameAs=${p.sameAsPlayerOne} counts: shared=${p.sharedStages?.size} A=${p.stagesA?.size} B=${p.stagesB?.size}"
+                        )
+                        // Removed: gameVm.setFromTimePreset / setPreset to preserve current game time until Start is pressed.
                     }
-                    Log.d(
-                        "START",
-                        "(preview select only) activeIndex=$index advanced=${p.advanced} sameAs=${p.sameAsPlayerOne} counts: shared=${p.sharedStages?.size} A=${p.stagesA?.size} B=${p.stagesB?.size}"
+                },
+                onCheck = { index, checked -> vm.setChecked(index, checked) },
+                onEdit = { index ->
+                    val list = vm.presets.value
+                    val p = list.getOrNull(index) ?: return@TimePresetAdapter
+                    val args = bundleOf(
+                        "editIndex" to index,
+                        "editMinutes" to p.minutes,
+                        "editIncrement" to p.incrementSeconds,
+                        "editName" to p.name
                     )
-                    // Removed: gameVm.setFromTimePreset / setPreset to preserve current game time until Start is pressed.
+                    findNavController().navigate(R.id.customTimeFragment, args)
                 }
-            },
-            onCheck = { index, checked -> vm.setChecked(index, checked) },
-            onEdit = { index ->
+            )
+
+            // Setup RecyclerView với 2 cột như Figma
+            binding.recyclerPresets.layoutManager = androidx.recyclerview.widget.GridLayoutManager(requireContext(), 2)
+            binding.recyclerPresets.adapter = adapter
+
+            binding.fabNewCustom.setOnClickListener {
+                findNavController().navigate(R.id.customTimeFragment)
+            }
+
+            binding.btnStart.setOnClickListener {
                 val list = vm.presets.value
-                val p = list.getOrNull(index) ?: return@TimePresetAdapter
-                val args = bundleOf(
-                    "editIndex" to index,
-                    "editMinutes" to p.minutes,
-                    "editIncrement" to p.incrementSeconds,
-                    "editName" to p.name
-                )
-                findNavController().navigate(R.id.customTimeFragment, args)
-            }
-        )
+                val sel = vm.selectedIndex.value
+                val selectedPreset = list.getOrNull(sel)
 
-        binding.recyclerPresets.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerPresets.adapter = adapter
+                val store = TimePresetStore(requireContext())
+                val fallbackPreset = run {
+                    val id = store.getActivePresetId()
+                    val legacyIndex = store.getActivePresetIndex()
+                    var p = id?.let { store.loadById(it) }
+                    if (p == null) p = store.loadByIndex(legacyIndex)
+                    p
+                }
 
-        binding.fabNewCustom.setOnClickListener {
-            findNavController().navigate(R.id.customTimeFragment)
-        }
+                val preset = selectedPreset ?: fallbackPreset
+                if (preset == null) {
+                    Toast.makeText(requireContext(), "Preset not found", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
 
-        binding.btnStart.setOnClickListener {
-            val list = vm.presets.value
-            val sel = vm.selectedIndex.value
-            val selectedPreset = list.getOrNull(sel)
-
-            val store = TimePresetStore(requireContext())
-            val fallbackPreset = run {
-                val id = store.getActivePresetId()
-                val legacyIndex = store.getActivePresetIndex()
-                var p = id?.let { store.loadById(it) }
-                if (p == null) p = store.loadByIndex(legacyIndex)
-                p
+                // Show reset confirmation dialog using new ResetConfirmDialogFragment
+                val dialog = com.example.chessclock.ui.game.ResetConfirmDialogFragment.newInstance()
+                dialog.show(parentFragmentManager, "ResetConfirmDialog")
             }
 
-            val preset = selectedPreset ?: fallbackPreset
-            if (preset == null) { Toast.makeText(requireContext(), "Preset not found", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
-
-            // Confirm reset before starting a new game
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.reset)
-                .setMessage(R.string.reset_confirm)
-                .setPositiveButton(R.string.yes) { _, _ ->
-                    // Persist as active for future loads
-                    runCatching {
-                        store.setActivePresetId(preset.id)
-                        store.findIndexById(preset.id)?.let { store.setActivePresetIndex(it) }
-                    }
-
-                    fun toEngineStages(app: List<com.example.chessclock.data.model.TimeStage>): List<com.example.chessclock.ui.game.GameViewModel.TimeStageEngine> {
-                        val mapped = app.map { s ->
-                            val baseMs = s.baseMinutes * 60_000L + s.baseSeconds * 1_000L
-                            val incMs = s.incrementSeconds * 1_000L
-                            val type = when (s.incrementType) {
-                                com.example.chessclock.data.model.IncrementType.NONE -> com.example.chessclock.ui.game.GameViewModel.IncTypeEngine.NONE
-                                com.example.chessclock.data.model.IncrementType.FISCHER -> com.example.chessclock.ui.game.GameViewModel.IncTypeEngine.FISCHER
-                                com.example.chessclock.data.model.IncrementType.BRONSTEIN -> com.example.chessclock.ui.game.GameViewModel.IncTypeEngine.BRONSTEIN
-                                com.example.chessclock.data.model.IncrementType.DELAY -> com.example.chessclock.ui.game.GameViewModel.IncTypeEngine.DELAY
-                            }
-                            com.example.chessclock.ui.game.GameViewModel.TimeStageEngine(
-                                moves = s.moves,
-                                baseMs = baseMs,
-                                incMs = incMs,
-                                type = type
-                            )
-                        }
-                        val first = mapped.firstOrNull()
-                        if (first == null || first.baseMs == 0L) {
-                            return listOf(
-                                com.example.chessclock.ui.game.GameViewModel.TimeStageEngine(
-                                    moves = null,
-                                    baseMs = 5 * 60_000L,
-                                    incMs = 0L,
-                                    type = com.example.chessclock.ui.game.GameViewModel.IncTypeEngine.NONE
-                                )
-                            )
-                        }
-                        return mapped
-                    }
-
-                    when {
-                        // Case A: simple shared
-                        !preset.advanced -> {
-                            val shared = requireNotNull(preset.sharedStages) { "Shared list required in simple mode" }
-                            val eng = toEngineStages(shared)
-                            if (eng.first().baseMs == 0L) { Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show(); return@setPositiveButton }
-                            Log.d("START", "confirm start → shared→A,B")
-                            gameVm.startEngine(eng, eng, preset.name, advanced = false, sameAs = true)
-                        }
-                        preset.advanced && preset.sameAsPlayerOne -> {
-                            val a = requireNotNull(preset.stagesA) { "A list required when advanced=true" }
-                            val engA = toEngineStages(a)
-                            if (engA.first().baseMs == 0L) { Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show(); return@setPositiveButton }
-                            Log.d("START", "confirm start → A→A,B")
-                            gameVm.startEngine(engA, engA, preset.name, advanced = true, sameAs = true)
-                        }
-                        // Case C: advanced split
-                        else -> {
-                            val a = requireNotNull(preset.stagesA) { "A list required when advanced=true" }
-                            val b = requireNotNull(preset.stagesB) { "B list required when sameAs=false" }
-                            val engA = toEngineStages(a)
-                            val engB = toEngineStages(b)
-                            if (engA.first().baseMs == 0L || engB.first().baseMs == 0L) { Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show(); return@setPositiveButton }
-                            Log.d("START", "confirm start → A→A, B→B")
-                            gameVm.startEngine(engA, engB, preset.name, advanced = true, sameAs = false)
-                        }
-                    }
+            // Setup listener for reset confirmation result
+            parentFragmentManager.setFragmentResultListener("reset_confirm_result", viewLifecycleOwner) { _, bundle ->
+                val confirmed = bundle.getBoolean("confirmed", false)
+                if (!confirmed) {
+                    // User clicked No - just go back to game
                     findNavController().popBackStack()
+                    return@setFragmentResultListener
                 }
-                .setNegativeButton(R.string.no) { _, _ ->
-                    // Do not change anything; go back to Game as requested
-                    findNavController().popBackStack()
-                }
-                .show()
-        }
 
-        // Helper to enable/disable Start based on selected preset first stage baseMs
-        fun evaluateStartEnabled() {
-            val sel = vm.selectedIndex.value
-            val list = vm.presets.value
-            val enabled = if (sel !in list.indices) {
-                false
-            } else {
-                val p = list[sel]
-                fun baseMsOf(stage: com.example.chessclock.data.model.TimeStage?): Long =
-                    stage?.let { it.baseMinutes * 60_000L + it.baseSeconds * 1_000L } ?: 0L
+                // User clicked Yes - proceed with starting preset
+                val list = vm.presets.value
+                val sel = vm.selectedIndex.value
+                val selectedPreset = list.getOrNull(sel)
+
+                val store = TimePresetStore(requireContext())
+                val fallbackPreset = run {
+                    val id = store.getActivePresetId()
+                    val legacyIndex = store.getActivePresetIndex()
+                    var p = id?.let { store.loadById(it) }
+                    if (p == null) p = store.loadByIndex(legacyIndex)
+                    p
+                }
+
+                val preset = selectedPreset ?: fallbackPreset
+                if (preset == null) {
+                    Toast.makeText(requireContext(), "Preset not found", Toast.LENGTH_SHORT).show()
+                    return@setFragmentResultListener
+                }
+
+                // Persist as active for future loads
+                runCatching {
+                    store.setActivePresetId(preset.id)
+                    store.findIndexById(preset.id)?.let { store.setActivePresetIndex(it) }
+                }
+
+                fun toEngineStages(app: List<com.example.chessclock.data.model.TimeStage>): List<com.example.chessclock.ui.viewmodels.GameViewModel.TimeStageEngine> {
+                    val mapped = app.map { s ->
+                        val baseMs = s.baseMinutes * 60_000L + s.baseSeconds * 1_000L
+                        val incMs = s.incrementSeconds * 1_000L
+                        val type = when (s.incrementType) {
+                            com.example.chessclock.data.model.IncrementType.NONE -> com.example.chessclock.ui.viewmodels.GameViewModel.IncTypeEngine.NONE
+                            com.example.chessclock.data.model.IncrementType.FISCHER -> com.example.chessclock.ui.viewmodels.GameViewModel.IncTypeEngine.FISCHER
+                            com.example.chessclock.data.model.IncrementType.BRONSTEIN -> com.example.chessclock.ui.viewmodels.GameViewModel.IncTypeEngine.BRONSTEIN
+                            com.example.chessclock.data.model.IncrementType.DELAY -> com.example.chessclock.ui.viewmodels.GameViewModel.IncTypeEngine.DELAY
+                        }
+                        com.example.chessclock.ui.viewmodels.GameViewModel.TimeStageEngine(
+                            moves = s.moves,
+                            baseMs = baseMs,
+                            incMs = incMs,
+                            type = type
+                        )
+                    }
+                    val first = mapped.firstOrNull()
+                    if (first == null || first.baseMs == 0L) {
+                        return listOf(
+                            com.example.chessclock.ui.viewmodels.GameViewModel.TimeStageEngine(
+                                moves = null,
+                                baseMs = 5 * 60_000L,
+                                incMs = 0L,
+                                type = com.example.chessclock.ui.viewmodels.GameViewModel.IncTypeEngine.NONE
+                            )
+                        )
+                    }
+                    return mapped
+                }
+
                 when {
-                    !p.advanced -> baseMsOf(p.sharedStages?.firstOrNull())
-                    p.sameAsPlayerOne -> baseMsOf(p.stagesA?.firstOrNull())
+                    // Case A: simple shared
+                    !preset.advanced -> {
+                        val shared = requireNotNull(preset.sharedStages) { "Shared list required in simple mode" }
+                        val eng = toEngineStages(shared)
+                        if (eng.first().baseMs == 0L) {
+                            Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show()
+                            return@setFragmentResultListener
+                        }
+                        Log.d("START", "confirm start → shared→A,B")
+                        gameVm.startEngine(eng, eng, preset.name, advanced = false, sameAs = true)
+                    }
+                    preset.advanced && preset.sameAsPlayerOne -> {
+                        val a = requireNotNull(preset.stagesA) { "A list required when advanced=true" }
+                        val engA = toEngineStages(a)
+                        if (engA.first().baseMs == 0L) {
+                            Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show()
+                            return@setFragmentResultListener
+                        }
+                        Log.d("START", "confirm start → A→A,B")
+                        gameVm.startEngine(engA, engA, preset.name, advanced = true, sameAs = true)
+                    }
+                    // Case C: advanced split
                     else -> {
-                        val a = baseMsOf(p.stagesA?.firstOrNull())
-                        val b = baseMsOf(p.stagesB?.firstOrNull())
-                        minOf(a, b)
-                    }
-                } > 0L
-            }
-            binding.btnStart.isEnabled = enabled
-        }
-
-        // Observers
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    vm.presets.collectLatest { list ->
-                        val selectedIndex = vm.selectedIndex.value
-                        adapter.submitList(list, selectedIndex)
-                        evaluateStartEnabled()
+                        val a = requireNotNull(preset.stagesA) { "A list required when advanced=true" }
+                        val b = requireNotNull(preset.stagesB) { "B list required when sameAs=false" }
+                        val engA = toEngineStages(a)
+                        val engB = toEngineStages(b)
+                        if (engA.first().baseMs == 0L || engB.first().baseMs == 0L) {
+                            Toast.makeText(requireContext(), "Invalid time control: base time is 0.", Toast.LENGTH_SHORT).show()
+                            return@setFragmentResultListener
+                        }
+                        Log.d("START", "confirm start → A→A, B→B")
+                        gameVm.startEngine(engA, engB, preset.name, advanced = true, sameAs = false)
                     }
                 }
-                launch {
-                    vm.selectedIndex.collectLatest { sel ->
-                        if (sel >= 0) adapter.setSelected(sel) else adapter.setSelected(-1)
-                        evaluateStartEnabled()
-                    }
-                }
-                launch {
-                    vm.editMode.collectLatest { edit ->
-                        adapter.updateMode(if (edit) TimePresetAdapter.Mode.EDIT else TimePresetAdapter.Mode.NORMAL)
-                        touchHelper?.attachToRecyclerView(if (edit) binding.recyclerPresets else null)
-                    }
-                }
-                launch {
-                    vm.checked.collectLatest { set -> adapter.setCheckedSet(set) }
-                }
-            }
-        }
-        vm.load()
-
-        val callback = object : ItemTouchHelper.SimpleCallback(
-            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
-            0
-        ) {
-            override fun onMove(
-                recyclerView: androidx.recyclerview.widget.RecyclerView,
-                viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder,
-                target: androidx.recyclerview.widget.RecyclerView.ViewHolder
-            ): Boolean {
-                val from = viewHolder.bindingAdapterPosition
-                val to = target.bindingAdapterPosition
-                if (from != androidx.recyclerview.widget.RecyclerView.NO_POSITION && to != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
-                    vm.move(from, to)
-                    return true
-                }
-                return false
+                findNavController().popBackStack()
             }
 
-            override fun onSwiped(viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder, direction: Int) { }
+            // Helper to enable/disable Start based on selected preset first stage baseMs
+            fun evaluateStartEnabled() {
+                val sel = vm.selectedIndex.value
+                val list = vm.presets.value
+                val enabled = if (sel !in list.indices) {
+                    false
+                } else {
+                    val p = list[sel]
+                    fun baseMsOf(stage: com.example.chessclock.data.model.TimeStage?): Long =
+                        stage?.let { it.baseMinutes * 60_000L + it.baseSeconds * 1_000L } ?: 0L
+                    when {
+                        !p.advanced -> baseMsOf(p.sharedStages?.firstOrNull())
+                        p.sameAsPlayerOne -> baseMsOf(p.stagesA?.firstOrNull())
+                        else -> {
+                            val a = baseMsOf(p.stagesA?.firstOrNull())
+                            val b = baseMsOf(p.stagesB?.firstOrNull())
+                            minOf(a, b)
+                        }
+                    } > 0L
+                }
+                binding.btnStart.isEnabled = enabled
+            }
 
-            override fun isLongPressDragEnabled(): Boolean = true
+            // Observers
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    launch {
+                        vm.presets.collectLatest { list ->
+                            val selectedIndex = vm.selectedIndex.value
+                            adapter.submitList(list, selectedIndex)
+                            evaluateStartEnabled()
+                        }
+                    }
+                    launch {
+                        vm.selectedIndex.collectLatest { sel ->
+                            if (sel >= 0) adapter.setSelected(sel) else adapter.setSelected(-1)
+                            evaluateStartEnabled()
+                        }
+                    }
+                    launch {
+                        vm.editMode.collectLatest { edit ->
+                            adapter.updateMode(if (edit) TimePresetAdapter.Mode.EDIT else TimePresetAdapter.Mode.NORMAL)
+                            touchHelper?.attachToRecyclerView(if (edit) binding.recyclerPresets else null)
+                            updateToolbarMenu(edit) // Update toolbar menu based on edit mode
+                        }
+                    }
+                    launch {
+                        vm.checked.collectLatest { set -> adapter.setCheckedSet(set) }
+                    }
+                }
+            }
+            vm.load()
+
+            val callback = object : ItemTouchHelper.SimpleCallback(
+                ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+                0
+            ) {
+                override fun onMove(
+                    recyclerView: androidx.recyclerview.widget.RecyclerView,
+                    viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder,
+                    target: androidx.recyclerview.widget.RecyclerView.ViewHolder
+                ): Boolean {
+                    val from = viewHolder.bindingAdapterPosition
+                    val to = target.bindingAdapterPosition
+                    if (from != androidx.recyclerview.widget.RecyclerView.NO_POSITION && to != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
+                        vm.move(from, to)
+                        return true
+                    }
+                    return false
+                }
+
+                override fun onSwiped(viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder, direction: Int) { }
+
+                override fun isLongPressDragEnabled(): Boolean = true
+            }
+            touchHelper = ItemTouchHelper(callback)
+            touchHelper?.attachToRecyclerView(if (vm.editMode.value) binding.recyclerPresets else null)
+
+            setupToolbar()
+        } catch (e: Exception) {
+            Log.e("TimeControlsFragment", "Error in onViewCreated", e)
+            Toast.makeText(requireContext(), "Error loading Time Controls: ${e.message}", Toast.LENGTH_LONG).show()
+            findNavController().navigateUp()
         }
-        touchHelper = ItemTouchHelper(callback)
-        touchHelper?.attachToRecyclerView(if (vm.editMode.value) binding.recyclerPresets else null)
-
-        setupToolbar()
     }
 
     override fun onResume() {
@@ -307,38 +377,39 @@ class TimeControlsFragment : Fragment() {
                     true
                 }
                 R.id.action_delete -> {
-                    vm.deleteChecked()
+                    // Show custom delete confirmation popup (delete_popup.xml)
+                    val dialogView = layoutInflater.inflate(R.layout.delete_popup, null)
+                    val dialog = MaterialAlertDialogBuilder(requireContext())
+                        .setView(dialogView)
+                        .setCancelable(true)
+                        .create()
+
+                    val btnCancel = dialogView.findViewById<android.widget.ImageButton>(R.id.btnCancel)
+                    val btnDelete = dialogView.findViewById<android.widget.ImageButton>(R.id.btnDelete)
+
+                    btnCancel.setOnClickListener {
+                        dialog.dismiss()
+                    }
+                    btnDelete.setOnClickListener {
+                        vm.deleteChecked()
+                        dialog.dismiss()
+                    }
+
+                    dialog.show()
                     true
                 }
                 R.id.action_settings -> {
-                    runCatching { findNavController().navigate(R.id.action_timeControls_to_appSettings) }
+                    findNavController().navigate(R.id.action_timeControls_to_appSettings)
                     true
                 }
                 else -> false
             }
         }
-        // Observe edit mode to toggle visibility of delete action
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.editMode.collectLatest { edit ->
-                    val menu = binding.toolbarTimeControls.menu
-                    menu.findItem(R.id.action_delete)?.isVisible = edit
-                }
-            }
-        }
     }
 
-    private fun setupRecycler() {
-        binding.recyclerPresets.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = this@TimeControlsFragment.adapter
-        }
-    }
-
-    private fun setupFab() {
-        binding.fabNewCustom.setOnClickListener {
-            findNavController().navigate(R.id.customTimeFragment)
-        }
+    private fun updateToolbarMenu(isEditMode: Boolean) {
+        val menu = binding.toolbarTimeControls.menu
+        menu.findItem(R.id.action_delete)?.isVisible = isEditMode
     }
 
     private fun applyResponsiveVerticalPadding() {

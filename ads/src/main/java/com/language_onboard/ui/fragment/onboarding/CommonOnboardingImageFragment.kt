@@ -15,6 +15,7 @@ class CommonOnboardingImageFragment : BaseFragment<FragmentOnboardingImageCommon
 
         item?.let {
             binding.tvTitleOnboarding.text = it.title?.let { getString(it) } ?: ""
+            binding.tvDescOnboarding.text = it.description?.let { getString(it) } ?: ""
             binding.ivOnboarding.visibility = View.VISIBLE
             it.imageRes?.let { imageRes ->
                 binding.ivOnboarding.loadImageDrawable(imageRes)

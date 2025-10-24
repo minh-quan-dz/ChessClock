@@ -1,20 +1,19 @@
 package com.example.chessclock.ui.settings
 
-import android.graphics.drawable.GradientDrawable
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.chessclock.R
 import com.example.chessclock.databinding.FragmentAppSettingsBinding
-import com.example.chessclock.ui.time.TimePresetStore
 
 class AppSettingsFragment : Fragment() {
 
@@ -22,14 +21,6 @@ class AppSettingsFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var store: SettingsStore
-    private val swatchColorRes = listOf(
-        R.color.swatchGreen,
-        R.color.swatchBlue,
-        R.color.swatchOrange,
-        R.color.swatchTeal,
-        R.color.swatchKhaki,
-        R.color.swatchSalmon,
-    )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAppSettingsBinding.inflate(inflater, container, false)
@@ -40,11 +31,15 @@ class AppSettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         setupToolbar()
         applyResponsiveVerticalPadding()
-        setupSwatches()
-        setupSwitches()
-        setupRestoreButton()
-        setupCharacterSelection()
-        applySelection(store.getThemeIndex(), initial = true)
+        setupMusicSwitch()
+        setupSoundFxSwitch()
+        setupLanguageRow()
+        setupShareRow()
+        setupRateRow()
+        setupFeedbackRow()
+        setupPolicyRow()
+        setupCmpSettingRow()
+        setupCheckUpdateRow()
     }
 
     private fun applyResponsiveVerticalPadding() {
@@ -59,95 +54,124 @@ class AppSettingsFragment : Fragment() {
 
     private fun setupToolbar() { binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() } }
 
-    private fun setupSwatches() {
-        val triples = listOf(
-            Triple(binding.swatch0, binding.dot0, binding.check0),
-            Triple(binding.swatch1, binding.dot1, binding.check1),
-            Triple(binding.swatch2, binding.dot2, binding.check2),
-            Triple(binding.swatch3, binding.dot3, binding.check3),
-            Triple(binding.swatch4, binding.dot4, binding.check4),
-            Triple(binding.swatch5, binding.dot5, binding.check5),
-        )
-        triples.forEachIndexed { index, (container, dot, _) ->
-            container.isClickable = true
-            container.isFocusable = true
-            container.setOnClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                applySelection(index)
-            }
-            // initial plain circle; selection ring added later
-            dot.background = makeCircle(requireContext().getColor(swatchColorRes[index]), false)
+    private fun setupMusicSwitch() {
+        binding.switchMusic.isChecked = store.isMusicEnabled()
+        binding.switchMusic.setOnCheckedChangeListener { _, isChecked ->
+            binding.switchMusic.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            store.setMusicEnabled(isChecked)
         }
     }
 
-    private fun applySelection(index: Int, initial: Boolean = false) {
-        val dots = listOf(binding.dot0, binding.dot1, binding.dot2, binding.dot3, binding.dot4, binding.dot5)
-        val checks = listOf(binding.check0, binding.check1, binding.check2, binding.check3, binding.check4, binding.check5)
-        val containers = listOf(binding.swatch0, binding.swatch1, binding.swatch2, binding.swatch3, binding.swatch4, binding.swatch5)
-        dots.forEachIndexed { i, v ->
-            val color = requireContext().getColor(swatchColorRes[i])
-            v.background = makeCircle(color, i == index)
-        }
-        checks.forEachIndexed { i, img ->
-            if (i == index) {
-                img.visibility = View.VISIBLE
-                val base = requireContext().getColor(swatchColorRes[i])
-                val lum = ColorUtils.calculateLuminance(base)
-                img.setColorFilter(if (lum < 0.5) 0xFFFFFFFF.toInt() else 0xFF000000.toInt())
-            } else img.visibility = View.GONE
-        }
-        containers.forEachIndexed { i, v ->
-            val baseLabel = resources.getStringArray(R.array.swatch_names)[i]
-            v.contentDescription = baseLabel + if (i == index) ", selected" else ""
-        }
-        store.setThemeIndex(index)
-        if (!initial) {
-            ThemeApplier.applyBaseTheme(requireActivity(), index)
-            requireActivity().recreate()
+    private fun setupSoundFxSwitch() {
+        binding.switchSoundFx.isChecked = store.isSoundEnabled()
+        binding.switchSoundFx.setOnCheckedChangeListener { _, isChecked ->
+            binding.switchSoundFx.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            store.setSoundEnabled(isChecked)
         }
     }
 
-    private fun makeCircle(color: Int, ring: Boolean): GradientDrawable = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor(color)
-        setSize(dp(40), dp(40))
-        if (ring) setStroke(dp(2), 0xFFFFFFFF.toInt())
-    }
-
-    private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
-
-    private fun setupSwitches() {
-        binding.switchSound.isChecked = store.isSoundEnabled()
-        binding.switchFullscreen.isChecked = store.isFullscreenEnabled()
-        binding.switchSound.setOnCheckedChangeListener { _, b -> store.setSoundEnabled(b) }
-        binding.switchFullscreen.setOnCheckedChangeListener { _, b ->
-            store.setFullscreenEnabled(b)
-            applyFullscreen(b)
-        }
-        applyFullscreen(binding.switchFullscreen.isChecked)
-    }
-
-    private fun setupRestoreButton() {
-        binding.btnRestoreDefaults.setOnClickListener {
-            TimePresetStore(requireContext()).restoreDefaults()
-            Toast.makeText(requireContext(), getString(R.string.restore_defaults), Toast.LENGTH_SHORT).show()
+    private fun setupLanguageRow() {
+        binding.rowLanguage.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            findNavController().navigate(R.id.action_appSettings_to_language)
         }
     }
 
-    private fun setupCharacterSelection() {
-        binding.rowCharacterSelect.setOnClickListener {
-            findNavController().navigate(R.id.action_appSettings_to_characterSelect)
+    private fun setupShareRow() {
+        binding.rowShare.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            shareApp()
         }
     }
 
-    private fun applyFullscreen(full: Boolean) {
-        val window = requireActivity().window
-        val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
-        if (full) {
-            controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-            controller.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        } else controller.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+    private fun setupRateRow() {
+        binding.rowRate.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            rateApp()
+        }
     }
 
-    override fun onDestroyView() { super.onDestroyView(); _binding = null }
+    private fun setupFeedbackRow() {
+        binding.rowFeedback.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            sendFeedback()
+        }
+    }
+
+    private fun setupPolicyRow() {
+        binding.rowPolicy.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            openPolicy()
+        }
+    }
+
+    private fun setupCmpSettingRow() {
+        binding.rowCmpSetting.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            openCmpSettings()
+        }
+    }
+
+    private fun setupCheckUpdateRow() {
+        binding.rowCheckUpdate.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            checkForUpdate()
+        }
+    }
+
+    private fun shareApp() {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+            putExtra(Intent.EXTRA_TEXT, "Check out this awesome Chess Clock app: https://play.google.com/store/apps/details?id=${requireContext().packageName}")
+        }
+        startActivity(Intent.createChooser(shareIntent, "Share via"))
+    }
+
+    private fun rateApp() {
+        try {
+            val uri = Uri.parse("market://details?id=${requireContext().packageName}")
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: Exception) {
+            val uri = Uri.parse("https://play.google.com/store/apps/details?id=${requireContext().packageName}")
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        }
+    }
+
+    private fun sendFeedback() {
+        val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:support@chessclock.com")
+            putExtra(Intent.EXTRA_SUBJECT, "Feedback for ${getString(R.string.app_name)}")
+        }
+        try {
+            startActivity(emailIntent)
+        } catch (_: Exception) {
+            Toast.makeText(requireContext(), "No email app found", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun openPolicy() {
+        val policyUrl = "https://your-privacy-policy-url.com"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(policyUrl))
+        startActivity(intent)
+    }
+
+    private fun openCmpSettings() {
+        Toast.makeText(requireContext(), "CMP Settings coming soon", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun checkForUpdate() {
+        try {
+            val uri = Uri.parse("market://details?id=${requireContext().packageName}")
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: Exception) {
+            val uri = Uri.parse("https://play.google.com/store/apps/details?id=${requireContext().packageName}")
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

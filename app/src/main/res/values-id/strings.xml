@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jam Catur</string>
+    <string name="adjust_time_title">Sesuaikan Waktu</string>
+    <string name="hour">Jam</string>
+    <string name="minute">Menit</string>
+    <string name="second">Detik</string>
+    <string name="cancel">Batal</string>
+    <string name="save_time">Simpan</string>
+    <string name="adjust_time">Sesuaikan Waktu</string>
+    <string name="time_controls">Kontrol Waktu</string>
+    <string name="new_custom_time">Waktu Kustom Baru</string>
+    <string name="start">Mulai</string>
+    <string name="moves_count">Langkah: %d</string>
+    <string name="presets">Preset</string>
+    <string name="btn_start">Mulai</string>
+    <string name="add_time">Tambah Waktu</string>
+    <string name="advanced_mode">Mode Lanjutan</string>
+    <string name="back">Kembali</string>
+    <string name="custom_time_title">Waktu Kustom</string>
+    <string name="delay_bronstein">Penundaan Bronstein</string>
+    <string name="edit">Edit</string>
+    <string name="fullscreen_toggle">Beralih Layar Penuh</string>
+    <string name="game_in_time">Permainan dalam Waktu</string>
+    <string name="increment_fischer">Peningkatan Fischer</string>
+    <string name="minutes">Menit</string>
+    <string name="moves">Langkah</string>
+    <string name="moves_in_time">Langkah dalam Waktu</string>
+    <string name="no">Tidak</string>
+    <string name="ok">OK</string>
+    <string name="pause">Jeda</string>
+    <string name="player_one">Pemain Satu</string>
+    <string name="player_two">Pemain Dua</string>
+    <string name="reset">Setel Ulang</string>
+    <string name="restore_defaults">Pulihkan Default</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="save">Simpan</string>
+    <string name="seconds">Detik</string>
+    <string name="setting">Pengaturan</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="sound">Suara</string>
+    <string name="sound_toggle">Beralih Suara</string>
+    <string name="stage">Tahap</string>
+    <string name="stage_add">Tambah Tahap</string>
+    <string name="stages">Tahap</string>
+    <string name="same_as_player_one">Sama dengan Pemain Satu</string>
+    <string name="tap_to_start">Ketuk untuk Mulai</string>
+    <string name="theme_color">Warna Tema</string>
+    <string name="time_controls_title">Kontrol Waktu</string>
+    <string name="time_summary">Ringkasan Waktu</string>
+    <string name="txt_empty">Kosong</string>
+    <string name="yes">Ya</string>
+    <string name="name">Nama</string>
+    <string name="time">Waktu</string>
+    <string name="title">Judul Default</string>
+    <string name="subtitle">Subjudul Default</string>
+    <string name="preset_details">%d mnt | %d dtk</string>
+    <string name="delete">Hapus</string>
+    <string name="delete_confirm_message">Apakah Anda yakin ingin menghapus preset yang dipilih?</string>
+    <string name="delete_preset_confirm">Apakah Anda yakin menghapus preset ini?</string>
+    <string name="app_settings_title">Pengaturan Aplikasi</string>
+    <string name="play">Main</string>
+    <string name="custom_time">Waktu Kustom</string>
+    <string name="reset_confirm">Setel ulang jam?</string>
+
+    <!-- Clock Style Chooser Strings -->
+    <string name="choose_style_title">Pilih gaya jam</string>
+    <string name="clock_style_default">Jam Default</string>
+    <string name="clock_style_default_desc">UI klasik, minimalis, dan stabil</string>
+    <string name="clock_style_anime">Jam Anime</string>
+    <string name="clock_style_anime_desc">Karakter anime, animasi, dan suara</string>
+    <string name="remember_choice">Ingat pilihan saya</string>
+
+    <!-- Anime Character Names -->
+    <string name="character_knight">Ksatria</string>
+    <string name="character_assassin">Pembunuh Bayangan</string>
+    <string name="character_mage">Penyihir Kristal</string>
+    <string name="character_warrior">Prajurit Petir</string>
+    <string name="character_naruto">Naruto</string>
+    <string name="character_sasuke">Sasuke</string>
+    <string name="character_goku">Goku</string>
+    <string name="character_luffy">Luffy</string>
+
+    <!-- Character Selection Screen -->
+    <string name="character_select_title">Pilih Karakter</string>
+    <string name="current_selection">Pilihan Saat Ini</string>
+    <string name="top_player_label">Pemain Atas:</string>
+    <string name="bottom_player_label">Pemain Bawah:</string>
+    <string name="play_now">Main Sekarang</string>
+    <string name="btn_set_top">Atur ATAS</string>
+    <string name="btn_set_bottom">Atur BAWAH</string>
+    <string name="current_top_character">Pemain ATAS: %s</string>
+    <string name="current_bottom_character">Pemain BAWAH: %s</string>
+    <string name="character_set_top">ATAS diatur ke %s</string>
+    <string name="character_set_bottom">BAWAH diatur ke %s</string>
+    <string name="choose_characters">Pilih Karakter</string>
+
+    <!-- App Settings Screen Strings -->
+    <string name="music">Musik</string>
+    <string name="sound_fx">Efek Suara</string>
+    <string name="language">Bahasa</string>
+    <string name="share_to_friends">Bagikan ke Teman</string>
+    <string name="rate_5_star">Beri Rating 5 Bintang</string>
+    <string name="feedback">Umpan Balik</string>
+    <string name="policy">Kebijakan</string>
+    <string name="cmp_setting">Pengaturan CMP</string>
+    <string name="check_for_update">Periksa Pembaruan</string>
+    <string name="navigate_forward">Navigasi maju</string>
+
+    <!-- Language Selection Strings -->
+    <string name="language_title">Bahasa</string>
+    <string name="lang_english">Inggris</string>
+    <string name="lang_spanish">Spanyol</string>
+    <string name="lang_french">Prancis</string>
+    <string name="lang_indonesian">Indonesia</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_vietnamese">Vietnam</string>
+    <string name="lang_korean">Korea</string>
+
+    <!-- Stage Editor Dialog Strings -->
+    <string name="stage_configuration">Konfigurasi Tahap</string>
+    <string name="moves_optional">Langkah (opsional)</string>
+    <string name="base_time">Waktu Dasar</string>
+    <string name="increment_type">Jenis Peningkatan</string>
+    <string name="increment_time">Waktu Peningkatan</string>
+    <string name="delete_stage_title">Hapus Tahap?</string>
+    <string name="delete_stage_message">Apakah Anda yakin ingin menghapus tahap ini?</string>
+    <string name="cancel_delete">Batal</string>
+    <string name="colon">:</string>
+    <string name="custom_time_editor">Editor Waktu Kustom</string>
+
+    <!-- Stage Display Strings -->
+    <string name="final_stage">Tahap Akhir</string>
+    <string name="after_moves">Setelah %d langkah</string>
+    <string name="no_increment">Tanpa peningkatan</string>
+    <string name="fischer_increment">Fischer %ds</string>
+    <string name="bronstein_increment">Bronstein %ds</string>
+    <string name="delay_increment">Penundaan %ds</string>
+
+    <string-array name="swatch_names">
+        <item>Hijau</item>
+        <item>Biru</item>
+        <item>Oranye</item>
+        <item>Teal</item>
+        <item>Khaki</item>
+        <item>Salmon</item>
+    </string-array>
+</resources>

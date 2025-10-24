@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/popup_background"
+    android:padding="32dp">
+
+    <!-- Trash Icon at top center -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/delete_popup"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/delete" />
+
+    <!-- Delete Confirmation Text -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:text="@string/delete_preset_confirm"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <!-- Buttons Container with equal sized buttons -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnCancel"
+            android:layout_width="120dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:adjustViewBounds="true"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/cancel"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_cancel" />
+
+        <ImageButton
+            android:id="@+id/btnDelete"
+            android:layout_width="120dp"
+            android:layout_height="48dp"
+            android:adjustViewBounds="true"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/delete"
+            android:scaleType="fitCenter"
+            android:src="@drawable/btn_delete" />
+
+    </LinearLayout>
+
+</LinearLayout>

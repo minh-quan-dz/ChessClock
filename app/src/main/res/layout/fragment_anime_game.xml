@@ -5,7 +5,10 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:background="@drawable/background"
+    android:padding="8dp"
+    android:clipToPadding="false"
+    android:clipChildren="false">
 
     <!-- Vertical guideline at 50% height -->
     <androidx.constraintlayout.widget.Guideline
@@ -16,120 +19,147 @@
         app:layout_constraintGuide_percent="0.5" />
 
     <!-- TOP SECTION -->
-    <FrameLayout
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelTop"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_margin="12dp"
         android:rotation="180"
-        android:background="@drawable/panel_bg_selector"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeColor="#FFFFFF"
+        app:strokeWidth="4dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/toolbarGame"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Top Character Animation - LARGE, centered with margin from TOP -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/topCharacterView"
-            android:layout_width="280dp"
-            android:layout_height="280dp"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="60dp"
-            android:clickable="false"
-            android:focusable="false"
-            android:importantForAccessibility="no"
-            app:lottie_autoPlay="false"
-            app:lottie_loop="true"
-            app:lottie_renderMode="automatic" />
-
-        <!-- Compact Timer in top-right corner (will appear top-left when rotated) -->
-        <TextView
-            android:id="@+id/tvTopTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|top"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="20dp"
-            android:fontFamily="@font/font_semi_bold"
-            android:text="00:00"
-            android:textColor="@drawable/time_text_selector"
-            android:textSize="48sp"
-            android:textStyle="bold"
-            android:shadowColor="#80000000"
-            android:shadowDx="2"
-            android:shadowDy="2"
-            android:shadowRadius="4" />
-
-        <!-- Moves counter below timer -->
-        <TextView
-            android:id="@+id/tvTopMoves"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|top"
-            android:layout_marginTop="72dp"
-            android:layout_marginEnd="20dp"
-            android:text="Moves: 0"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="16sp"
-            android:shadowColor="#80000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2" />
-
-        <!-- Preset info at bottom -->
-        <TextView
-            android:id="@+id/tvTopPreset"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|bottom"
-            android:layout_marginBottom="8dp"
-            android:text="3 min | 2 sec"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="16sp"
-            android:alpha="0.8" />
-
-        <!-- Dots container (hidden by default) -->
-        <LinearLayout
-            android:id="@+id/dotsTop"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:visibility="gone" />
-
-        <!-- Adjust button -->
-        <ImageButton
-            android:id="@+id/btnAdjustTop"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_gravity="start|top"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="@string/adjust_time"
-            android:focusable="true"
-            android:src="@drawable/ic_tune"
-            android:alpha="0.7" />
-
-        <!-- Overlay -->
-        <View
-            android:id="@+id/overlayTop"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/cc_bg_gray"
-            android:alpha="0.5"
-            android:visibility="gone"
-            android:clickable="false"
-            android:focusable="false" />
-    </FrameLayout>
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Top Character - Container for Avatar + Animation -->
+            <FrameLayout
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="80dp">
+
+                <!-- Avatar (Idle State) -->
+                <ImageView
+                    android:id="@+id/topCharacterAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/character_preview" />
+
+                <!-- Attack Animation -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/topCharacterView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="false"
+                    app:lottie_renderMode="automatic" />
+            </FrameLayout>
+
+            <!-- Compact Timer in top-right corner (will appear top-left when rotated) -->
+            <TextView
+                android:id="@+id/tvTopTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="00:00"
+                android:textColor="@drawable/time_text_selector"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:shadowColor="#80000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+            <!-- Moves counter below timer -->
+            <TextView
+                android:id="@+id/tvTopMoves"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="72dp"
+                android:layout_marginEnd="20dp"
+                android:text="Moves: 0"
+                android:textColor="@color/cc_text_dark"
+                android:textSize="16sp"
+                android:shadowColor="#80000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2" />
+
+            <!-- Preset info at bottom -->
+            <TextView
+                android:id="@+id/tvTopPreset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="8dp"
+                android:text="3 min | 2 sec"
+                android:textColor="@color/cc_text_dark"
+                android:textSize="16sp"
+                android:alpha="0.8" />
+
+            <!-- Dots container (hidden by default) -->
+            <LinearLayout
+                android:id="@+id/dotsTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:visibility="gone" />
+
+            <!-- Adjust button -->
+            <ImageButton
+                android:id="@+id/btnAdjustTop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/adjust_time"
+                android:focusable="true"
+                android:src="@drawable/ic_tune"
+                android:alpha="0.7" />
+
+            <!-- Overlay -->
+            <View
+                android:id="@+id/overlayTop"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/cc_bg_gray"
+                android:alpha="0.5"
+                android:visibility="gone"
+                android:clickable="false"
+                android:focusable="false" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- CONTROL BAR -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarGame"
         android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:background="@color/cc_toolbar_dark"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
         app:titleTextColor="@color/cc_white"
         app:navigationIconTint="@color/cc_white"
         app:layout_constraintStart_toStartOf="parent"
@@ -139,187 +169,223 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
+            android:gravity="center"
+            android:paddingVertical="8dp"
+            android:paddingHorizontal="4dp">
 
-            <LinearLayout
-                android:id="@+id/groupLeft"
+            <!-- Reset -->
+            <ImageButton
+                android:id="@+id/btnReset"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/reset"
+                android:padding="10dp"
+                android:src="@drawable/ic_refresh"
+                app:tint="@color/cc_white" />
+
+            <!-- Play/Pause -->
+            <ImageButton
+                android:id="@+id/btnPlay"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:contentDescription="@string/play"
+                android:src="@drawable/ic_play"
+                app:tint="@color/cc_white" />
+
+            <ImageButton
+                android:id="@+id/btnPause"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:contentDescription="@string/pause"
+                android:src="@drawable/ic_pause"
+                android:visibility="gone"
+                app:tint="@color/cc_white" />
+
+            <!-- Characters Button - nổi bật ở giữa -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSelectCharacter"
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="8dp"
+                android:text="@string/choose_characters"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:backgroundTint="#FF6B35"
+                android:paddingHorizontal="16dp"
+                app:icon="@drawable/ic_person"
+                app:iconTint="#FFFFFF"
+                app:iconSize="20dp"
+                app:cornerRadius="20dp"
+                android:minWidth="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:elevation="4dp" />
 
-                <ImageButton
-                    android:id="@+id/btnReset"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/reset"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_refresh" />
+            <!-- Custom Time -->
+            <ImageButton
+                android:id="@+id/btnCustom"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:contentDescription="@string/custom_time"
+                android:src="@drawable/ic_clock_edit"
+                app:tint="@color/cc_white" />
 
-                <ImageButton
-                    android:id="@+id/btnPlay"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
-                    android:contentDescription="@string/play"
-                    android:src="@drawable/ic_play" />
-
-                <ImageButton
-                    android:id="@+id/btnPause"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
-                    android:contentDescription="@string/pause"
-                    android:src="@drawable/ic_pause"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:id="@+id/groupRight"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageButton
-                    android:id="@+id/btnCustom"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
-                    android:contentDescription="@string/custom_time"
-                    android:src="@drawable/ic_clock_edit" />
-
-                <ImageButton
-                    android:id="@+id/btnSound"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
-                    android:contentDescription="@string/sound_toggle"
-                    android:src="@drawable/ic_volume_on" />
-            </LinearLayout>
+            <!-- Sound -->
+            <ImageButton
+                android:id="@+id/btnSound"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:contentDescription="@string/sound_toggle"
+                android:src="@drawable/ic_volume_on"
+                app:tint="@color/cc_white" />
         </LinearLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
     <!-- BOTTOM SECTION -->
-    <FrameLayout
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelBottom"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@drawable/panel_bg_selector"
+        android:layout_margin="12dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeColor="#FFFFFF"
+        app:strokeWidth="4dp"
         app:layout_constraintTop_toBottomOf="@id/toolbarGame"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Bottom Character Animation - LARGE, centered with margin from TOP -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/bottomCharacterView"
-            android:layout_width="280dp"
-            android:layout_height="280dp"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="60dp"
-            android:clickable="false"
-            android:focusable="false"
-            android:importantForAccessibility="no"
-            app:lottie_autoPlay="false"
-            app:lottie_loop="true"
-            app:lottie_renderMode="automatic" />
-
-        <!-- Compact Timer in top-right corner -->
-        <TextView
-            android:id="@+id/tvBottomTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|top"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="20dp"
-            android:fontFamily="@font/font_semi_bold"
-            android:text="00:00"
-            android:textColor="@drawable/time_text_selector"
-            android:textSize="48sp"
-            android:textStyle="bold"
-            android:shadowColor="#80000000"
-            android:shadowDx="2"
-            android:shadowDy="2"
-            android:shadowRadius="4" />
-
-        <!-- Moves counter below timer -->
-        <TextView
-            android:id="@+id/tvBottomMoves"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|top"
-            android:layout_marginTop="72dp"
-            android:layout_marginEnd="20dp"
-            android:text="Moves: 0"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="16sp"
-            android:shadowColor="#80000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2" />
-
-        <!-- Preset info at bottom -->
-        <TextView
-            android:id="@+id/tvBottomPreset"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|bottom"
-            android:layout_marginBottom="16dp"
-            android:text="3 min | 2 sec"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="16sp"
-            android:alpha="0.8" />
-
-        <!-- Dots container (hidden by default) -->
-        <LinearLayout
-            android:id="@+id/dotsBottom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:visibility="gone" />
-
-        <!-- Adjust button -->
-        <ImageButton
-            android:id="@+id/btnAdjustBottom"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_gravity="start|top"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="@string/adjust_time"
-            android:focusable="true"
-            android:src="@drawable/ic_tune"
-            android:alpha="0.7" />
-
-        <!-- Overlay -->
-        <View
-            android:id="@+id/overlayBottom"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/cc_bg_gray"
-            android:alpha="0.5"
-            android:visibility="gone"
-            android:clickable="false"
-            android:focusable="false" />
-    </FrameLayout>
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Bottom Character - Container for Avatar + Animation -->
+            <FrameLayout
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="80dp">
+
+                <!-- Avatar (Idle State) -->
+                <ImageView
+                    android:id="@+id/bottomCharacterAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/character_preview" />
+
+                <!-- Attack Animation -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/bottomCharacterView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="false"
+                    app:lottie_renderMode="automatic" />
+            </FrameLayout>
+
+            <!-- Compact Timer in top-right corner -->
+            <TextView
+                android:id="@+id/tvBottomTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="00:00"
+                android:textColor="@drawable/time_text_selector"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:shadowColor="#80000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+            <!-- Moves counter below timer -->
+            <TextView
+                android:id="@+id/tvBottomMoves"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="72dp"
+                android:layout_marginEnd="20dp"
+                android:text="Moves: 0"
+                android:textColor="@color/cc_text_dark"
+                android:textSize="16sp"
+                android:shadowColor="#80000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2" />
+
+            <!-- Preset info at bottom -->
+            <TextView
+                android:id="@+id/tvBottomPreset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="16dp"
+                android:text="3 min | 2 sec"
+                android:textColor="@color/cc_text_dark"
+                android:textSize="16sp"
+                android:alpha="0.8" />
+
+            <!-- Dots container (hidden by default) -->
+            <LinearLayout
+                android:id="@+id/dotsBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:visibility="gone" />
+
+            <!-- Adjust button -->
+            <ImageButton
+                android:id="@+id/btnAdjustBottom"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/adjust_time"
+                android:focusable="true"
+                android:src="@drawable/ic_tune"
+                android:alpha="0.7" />
+
+            <!-- Overlay -->
+            <View
+                android:id="@+id/overlayBottom"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/cc_bg_gray"
+                android:alpha="0.5"
+                android:visibility="gone"
+                android:clickable="false"
+                android:focusable="false" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

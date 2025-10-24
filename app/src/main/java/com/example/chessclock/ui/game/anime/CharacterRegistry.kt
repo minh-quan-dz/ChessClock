@@ -12,30 +12,58 @@ object CharacterRegistry {
         Character(
             id = "default_knight",
             nameRes = R.string.character_knight,
-            lottieIdle = R.raw.knight_idle,
+            avatarRes = R.drawable.ic_person,
             lottieAttack = R.raw.knight_attack,
             sfxAttack = R.raw.knight_sound
         ),
         Character(
             id = "shadow_assassin",
             nameRes = R.string.character_assassin,
-            lottieIdle = R.raw.assassin_idle,
+            avatarRes = R.drawable.ic_person,
             lottieAttack = R.raw.assassin_attack,
             sfxAttack = R.raw.assassin_sound
         ),
         Character(
             id = "crystal_mage",
             nameRes = R.string.character_mage,
-            lottieIdle = R.raw.mage_idle,
+            avatarRes = R.drawable.ic_person,
             lottieAttack = R.raw.mage_attack,
             sfxAttack = R.raw.mage_sound
         ),
         Character(
             id = "thunder_warrior",
             nameRes = R.string.character_warrior,
-            lottieIdle = R.raw.warrior_idle,
+            avatarRes = R.drawable.ic_person,
             lottieAttack = R.raw.warrior_attack,
             sfxAttack = R.raw.warrior_sound
+        ),
+        Character(
+            id = "naruto",
+            nameRes = R.string.character_naruto,
+            avatarRes = R.drawable.naruto_avatar,
+            lottieAttack = R.raw.naruto_rasengan,
+            sfxAttack = R.raw.naruto_rasengan_sound
+        ),
+        Character(
+            id = "sasuke",
+            nameRes = R.string.character_sasuke,
+            avatarRes = R.drawable.sasuke_avatar,
+            lottieAttack = R.raw.sasuke_chidori,
+            sfxAttack = R.raw.sasuke_chidori_sound
+        ),
+        Character(
+            id = "goku",
+            nameRes = R.string.character_goku,
+            avatarRes = R.drawable.goku_avatar,
+            lottieAttack = R.raw.goku_kamehameha,
+            sfxAttack = R.raw.goku_kamehameha_sound
+        ),
+        Character(
+            id = "luffy",
+            nameRes = R.string.character_luffy,
+            avatarRes = R.drawable.luffy_avatar,
+            lottieAttack = R.raw.luffy_gomunomuno,
+            sfxAttack = R.raw.luffy_gomunomuno_sound
         )
     )
 
@@ -58,4 +86,3 @@ object CharacterRegistry {
      */
     fun getDefault(): Character = characters.first()
 }
-

@@ -16,6 +16,7 @@ enum class OnboardingType(
 data class OnboardingItem(
     val type: String = OnboardingType.IMAGE.type,
     val title: Int? = null,
+    val description: Int? = null,
     val imageRes: Int? = null,
     val videoRes: Int? = null,
     val nativeAdsLayoutRes: Int = R.layout.admob_native_ad_view,
@@ -32,5 +33,3 @@ data class OnboardingConfig(
     val textFont: Int = R.font.poppins_bold,
     val isHideStatusBar: Boolean = false
 ) : Parcelable
-
-

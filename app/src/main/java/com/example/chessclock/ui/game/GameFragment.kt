@@ -18,6 +18,8 @@ import com.example.chessclock.R
 import com.example.chessclock.databinding.FragmentGameBinding
 import com.example.chessclock.ui.settings.SettingsStore
 import com.example.chessclock.ui.time.TimePresetStore
+import com.example.chessclock.ui.viewmodels.GameViewModel
+import com.example.chessclock.ui.viewmodels.Side
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -100,6 +102,7 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         addPanelRipples() // new: visual wave feedback on tap
         wireAdjustButtons()
         setupFragmentResultListener()
+        setupResetResultListener()
 
         viewLifecycleOwner.lifecycleScope.launch {
             vm.state.collectLatest { st ->
@@ -455,15 +458,15 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         val bottomBtn = view?.findViewById<android.widget.ImageButton>(R.id.btnAdjustBottom)
 
         topBtn?.setOnClickListener {
-            // Open adjust time dialog for TOP side
-            val dialog = AdjustTimeDialog.newInstance(Side.TOP, vm.state.value.topMillis)
-            dialog.show(parentFragmentManager, "AdjustTimeDialog")
+            // Open adjust time dialog for TOP side using TimeAdjustDialogFragment
+            val dialog = TimeAdjustDialogFragment.newInstance(Side.TOP, vm.state.value.topMillis)
+            dialog.show(parentFragmentManager, "TimeAdjustDialog")
         }
 
         bottomBtn?.setOnClickListener {
-            // Open adjust time dialog for BOTTOM side
-            val dialog = AdjustTimeDialog.newInstance(Side.BOTTOM, vm.state.value.bottomMillis)
-            dialog.show(parentFragmentManager, "AdjustTimeDialog")
+            // Open adjust time dialog for BOTTOM side using TimeAdjustDialogFragment
+            val dialog = TimeAdjustDialogFragment.newInstance(Side.BOTTOM, vm.state.value.bottomMillis)
+            dialog.show(parentFragmentManager, "TimeAdjustDialog")
         }
     }
 
@@ -479,6 +482,15 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         }
     }
 
+    private fun setupResetResultListener() {
+        parentFragmentManager.setFragmentResultListener("reset_confirm_result", viewLifecycleOwner) { _, bundle ->
+            val confirmed = bundle.getBoolean("confirmed", false)
+            if (confirmed) {
+                vm.reset()
+            }
+        }
+    }
+
     private fun fmt(ms: Long): String {
         val sec = ms / 1000
         val m = TimeUnit.SECONDS.toMinutes(sec)
@@ -488,21 +500,44 @@ class GameFragment : Fragment(R.layout.fragment_game) {
 
     private fun applyActivePanelColor(active: Side?) {
         val activeColor = requireContext().getColor(colorForThemeIndex(settingsStore.getThemeIndex()))
-        val inactiveColor = requireContext().getColor(R.color.cc_bg_gray)
+        val inactiveColor = requireContext().getColor(android.R.color.white)
+        val strokeColorActive = requireContext().getColor(android.R.color.white)
+        val strokeColorInactive = requireContext().getColor(android.R.color.darker_gray)
+
         when (active) {
             Side.TOP -> {
-                binding.panelTop.setBackgroundColor(activeColor)
-                binding.panelBottom.setBackgroundColor(inactiveColor)
+                binding.panelTop.setCardBackgroundColor(activeColor)
+                binding.panelTop.strokeColor = strokeColorActive
+                binding.panelTop.strokeWidth = dpToPx(4)
+                binding.panelBottom.setCardBackgroundColor(inactiveColor)
+                binding.panelBottom.strokeColor = strokeColorInactive
+                binding.panelBottom.strokeWidth = dpToPx(3)
             }
             Side.BOTTOM -> {
-                binding.panelBottom.setBackgroundColor(activeColor)
-                binding.panelTop.setBackgroundColor(inactiveColor)
+                binding.panelBottom.setCardBackgroundColor(activeColor)
+                binding.panelBottom.strokeColor = strokeColorActive
+                binding.panelBottom.strokeWidth = dpToPx(4)
+                binding.panelTop.setCardBackgroundColor(inactiveColor)
+                binding.panelTop.strokeColor = strokeColorInactive
+                binding.panelTop.strokeWidth = dpToPx(3)
             }
             null -> {
-                binding.panelTop.setBackgroundColor(inactiveColor)
-                binding.panelBottom.setBackgroundColor(inactiveColor)
+                binding.panelTop.setCardBackgroundColor(inactiveColor)
+                binding.panelTop.strokeColor = strokeColorInactive
+                binding.panelTop.strokeWidth = dpToPx(3)
+                binding.panelBottom.setCardBackgroundColor(inactiveColor)
+                binding.panelBottom.strokeColor = strokeColorInactive
+                binding.panelBottom.strokeWidth = dpToPx(3)
             }
         }
+    }
+
+    private fun dpToPx(dp: Int): Int {
+        return TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            dp.toFloat(),
+            resources.displayMetrics
+        ).toInt()
     }
 
     private fun colorForThemeIndex(index: Int): Int = when(index) {
@@ -532,23 +567,8 @@ class GameFragment : Fragment(R.layout.fragment_game) {
 
     private fun showConfirmResetDialog() {
         if (!isAdded) return
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.reset)
-            .setMessage(R.string.reset_confirm)
-            .setPositiveButton(R.string.yes) { _, _ -> vm.reset() }
-            .setNegativeButton(R.string.no, null)
-            .show()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        enterImmersive()
-    }
-
-    override fun onStop() {
-        // Restore bars when leaving Game
-        exitImmersive()
-        super.onStop()
+        val dialog = ResetConfirmDialogFragment.newInstance()
+        dialog.show(parentFragmentManager, "ResetConfirmDialog")
     }
 
     private fun enterImmersive() {
@@ -566,6 +586,17 @@ class GameFragment : Fragment(R.layout.fragment_game) {
             WindowInsetsControllerCompat(window, window.decorView)
         }
         controller.show(WindowInsetsCompat.Type.systemBars())
+    }
+
+    override fun onResume() {
+        super.onResume()
+        enterImmersive()
+    }
+
+    override fun onStop() {
+        // Restore bars when leaving Game
+        exitImmersive()
+        super.onStop()
     }
 
     override fun onDestroyView() {

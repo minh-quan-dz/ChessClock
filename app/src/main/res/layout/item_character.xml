@@ -14,11 +14,13 @@
         android:padding="12dp"
         android:gravity="center">
 
-        <!-- Lottie Animation Preview - attributes removed until Lottie library is added -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/lottieCharacterPreview"
-            android:layout_width="120dp"
-            android:layout_height="120dp" />
+        <!-- Character Avatar Preview -->
+        <ImageView
+            android:id="@+id/imgCharacterAvatar"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/character_preview" />
 
         <!-- Character Name -->
         <TextView

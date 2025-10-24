@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">체스 시계</string>
+    <string name="adjust_time_title">시간 조정</string>
+    <string name="hour">시간</string>
+    <string name="minute">분</string>
+    <string name="second">초</string>
+    <string name="cancel">취소</string>
+    <string name="save_time">저장</string>
+    <string name="adjust_time">시간 조정</string>
+    <string name="time_controls">시간 제어</string>
+    <string name="new_custom_time">새 사용자 정의 시간</string>
+    <string name="start">시작</string>
+    <string name="moves_count">수: %d</string>
+    <string name="presets">프리셋</string>
+    <string name="btn_start">시작</string>
+    <string name="add_time">시간 추가</string>
+    <string name="advanced_mode">고급 모드</string>
+    <string name="back">뒤로</string>
+    <string name="custom_time_title">사용자 정의 시간</string>
+    <string name="delay_bronstein">브론슈타인 지연</string>
+    <string name="edit">편집</string>
+    <string name="fullscreen_toggle">전체 화면 전환</string>
+    <string name="game_in_time">시간 내 게임</string>
+    <string name="increment_fischer">피셔 증가</string>
+    <string name="minutes">분</string>
+    <string name="moves">수</string>
+    <string name="moves_in_time">시간 내 수</string>
+    <string name="no">아니오</string>
+    <string name="ok">확인</string>
+    <string name="pause">일시 정지</string>
+    <string name="player_one">플레이어 1</string>
+    <string name="player_two">플레이어 2</string>
+    <string name="reset">재설정</string>
+    <string name="restore_defaults">기본값 복원</string>
+    <string name="resume">재개</string>
+    <string name="save">저장</string>
+    <string name="seconds">초</string>
+    <string name="setting">설정</string>
+    <string name="settings_title">설정</string>
+    <string name="sound">소리</string>
+    <string name="sound_toggle">소리 전환</string>
+    <string name="stage">단계</string>
+    <string name="stage_add">단계 추가</string>
+    <string name="stages">단계</string>
+    <string name="same_as_player_one">플레이어 1과 동일</string>
+    <string name="tap_to_start">시작하려면 탭</string>
+    <string name="theme_color">테마 색상</string>
+    <string name="time_controls_title">시간 제어</string>
+    <string name="time_summary">시간 요약</string>
+    <string name="txt_empty">비어있음</string>
+    <string name="yes">예</string>
+    <string name="name">이름</string>
+    <string name="time">시간</string>
+    <string name="title">기본 제목</string>
+    <string name="subtitle">기본 부제</string>
+    <string name="preset_details">%d분 | %d초</string>
+    <string name="delete">삭제</string>
+    <string name="delete_confirm_message">선택한 프리셋을 삭제하시겠습니까?</string>
+    <string name="delete_preset_confirm">이 프리셋을 삭제하시겠습니까?</string>
+    <string name="app_settings_title">앱 설정</string>
+    <string name="play">플레이</string>
+    <string name="custom_time">사용자 정의 시간</string>
+    <string name="reset_confirm">시계를 재설정하시겠습니까?</string>
+
+    <!-- Clock Style Chooser Strings -->
+    <string name="choose_style_title">시계 스타일 선택</string>
+    <string name="clock_style_default">기본 시계</string>
+    <string name="clock_style_default_desc">클래식 미니멀, 안정적인 UI</string>
+    <string name="clock_style_anime">애니메이션 시계</string>
+    <string name="clock_style_anime_desc">애니메이션 캐릭터, 애니메이션 및 사운드</string>
+    <string name="remember_choice">내 선택 기억하기</string>
+
+    <!-- Anime Character Names -->
+    <string name="character_knight">기사</string>
+    <string name="character_assassin">그림자 암살자</string>
+    <string name="character_mage">크리스탈 마법사</string>
+    <string name="character_warrior">천둥 전사</string>
+    <string name="character_naruto">Naruto</string>
+    <string name="character_sasuke">Sasuke</string>
+    <string name="character_goku">Goku</string>
+    <string name="character_luffy">Luffy</string>
+
+    <!-- Character Selection Screen -->
+    <string name="character_select_title">캐릭터 선택</string>
+    <string name="current_selection">현재 선택</string>
+    <string name="top_player_label">상단 플레이어:</string>
+    <string name="bottom_player_label">하단 플레이어:</string>
+    <string name="play_now">지금 플레이</string>
+    <string name="btn_set_top">상단 설정</string>
+    <string name="btn_set_bottom">하단 설정</string>
+    <string name="current_top_character">상단 플레이어: %s</string>
+    <string name="current_bottom_character">하단 플레이어: %s</string>
+    <string name="character_set_top">상단이 %s로 설정됨</string>
+    <string name="character_set_bottom">하단이 %s로 설정됨</string>
+    <string name="choose_characters">캐릭터 선택</string>
+
+    <!-- App Settings Screen Strings -->
+    <string name="music">음악</string>
+    <string name="sound_fx">사운드 효과</string>
+    <string name="language">언어</string>
+    <string name="share_to_friends">친구와 공유</string>
+    <string name="rate_5_star">별 5개 평가</string>
+    <string name="feedback">피드백</string>
+    <string name="policy">정책</string>
+    <string name="cmp_setting">CMP 설정</string>
+    <string name="check_for_update">업데이트 확인</string>
+    <string name="navigate_forward">앞으로 이동</string>
+
+    <!-- Language Selection Strings -->
+    <string name="language_title">언어</string>
+    <string name="lang_english">영어</string>
+    <string name="lang_spanish">스페인어</string>
+    <string name="lang_french">프랑스어</string>
+    <string name="lang_indonesian">인도네시아어</string>
+    <string name="lang_hindi">힌디어</string>
+    <string name="lang_vietnamese">베트남어</string>
+    <string name="lang_korean">한국어</string>
+
+    <!-- Stage Editor Dialog Strings -->
+    <string name="stage_configuration">단계 구성</string>
+    <string name="moves_optional">수 (선택 사항)</string>
+    <string name="base_time">기본 시간</string>
+    <string name="increment_type">증가 유형</string>
+    <string name="increment_time">증가 시간</string>
+    <string name="delete_stage_title">단계 삭제?</string>
+    <string name="delete_stage_message">이 단계를 삭제하시겠습니까?</string>
+    <string name="cancel_delete">취소</string>
+    <string name="colon">:</string>
+    <string name="custom_time_editor">사용자 정의 시간 편집기</string>
+
+    <!-- Stage Display Strings -->
+    <string name="final_stage">최종 단계</string>
+    <string name="after_moves">%d수 후</string>
+    <string name="no_increment">증가 없음</string>
+    <string name="fischer_increment">피셔 %d초</string>
+    <string name="bronstein_increment">브론슈타인 %d초</string>
+    <string name="delay_increment">지연 %d초</string>
+
+    <string-array name="swatch_names">
+        <item>초록색</item>
+        <item>파란색</item>
+        <item>주황색</item>
+        <item>청록색</item>
+        <item>카키색</item>
+        <item>연어색</item>
+    </string-array>
+</resources>

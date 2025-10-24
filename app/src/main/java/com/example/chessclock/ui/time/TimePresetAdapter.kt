@@ -85,6 +85,7 @@ class TimePresetAdapter(
         private val radioButton: RadioButton = itemView.findViewById(R.id.radio)
         private val checkBox: android.widget.CheckBox = itemView.findViewById(R.id.cbSelect)
         private val btnEdit: android.widget.ImageButton = itemView.findViewById(R.id.btnEdit)
+        private val dragHandle: android.widget.ImageView = itemView.findViewById(R.id.ivDragHandle)
 
         fun bind(
             preset: TimePreset,
@@ -102,6 +103,7 @@ class TimePresetAdapter(
                 radioButton.visibility = View.VISIBLE
                 checkBox.visibility = View.GONE
                 btnEdit.visibility = View.GONE
+                dragHandle.visibility = View.GONE
                 radioButton.isChecked = isSelected
                 itemView.setOnClickListener { onSelect() }
                 radioButton.setOnClickListener { onSelect() }
@@ -110,6 +112,7 @@ class TimePresetAdapter(
                 radioButton.visibility = View.GONE
                 checkBox.visibility = View.VISIBLE
                 btnEdit.visibility = View.VISIBLE
+                dragHandle.visibility = View.VISIBLE
                 checkBox.setOnCheckedChangeListener(null)
                 checkBox.isChecked = isChecked
                 checkBox.setOnCheckedChangeListener { _, checked -> onCheck(checked) }
@@ -117,6 +120,10 @@ class TimePresetAdapter(
                     // toggle once
                     val newState = !checkBox.isChecked
                     checkBox.isChecked = newState // listener will invoke onCheck
+                }
+                dragHandle.setOnTouchListener { _, _ ->
+                    onStartDrag()
+                    true
                 }
                 itemView.setOnLongClickListener { onStartDrag(); true }
                 btnEdit.setOnClickListener { onEditClick() }

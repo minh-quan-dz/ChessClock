@@ -11,6 +11,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.setFragmentResult
 import com.example.chessclock.R
 import com.example.chessclock.databinding.DialogAdjustTimeBinding
+import com.example.chessclock.ui.viewmodels.Side
 
 class TimeAdjustDialogFragment : DialogFragment() {
 

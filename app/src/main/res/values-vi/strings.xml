@@ -1,71 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ENGLISH-ONLY MODE: Vietnamese localization intentionally replaced with English to remove Vietnamese text. -->
-    <string name="app_name">Chess Clock</string>
+    <string name="app_name">Đồng Hồ Cờ Vua</string>
+
+    <!-- Splash Screen Strings -->
+    <string name="loading">Đang tải...</string>
+    <string name="ads_notice">Hành động này có thể chứa quảng cáo</string>
+
+    <!-- Onboarding Strings -->
+    <string name="onboarding_title_1">Chào Mừng Đến Anime Chess Clock</string>
+    <string name="onboarding_desc_1">Trải nghiệm đồng hồ cờ vua tuyệt vời với nhân vật anime đẹp mắt và hoạt hình mượt mà</string>
+    <string name="onboarding_title_2">Chọn Nhân Vật Của Bạn</string>
+    <string name="onboarding_desc_2">Lựa chọn từ các nhân vật anime yêu thích như Naruto, Goku, Luffy và nhiều hơn nữa</string>
+    <string name="onboarding_title_3">Theo Dõi Thời Gian Hoàn Hảo</string>
+    <string name="onboarding_desc_3">Điều khiển thời gian chính xác với cài đặt tùy chỉnh cho trải nghiệm cờ vua tốt nhất</string>
+    <string name="btn_continue">Tiếp Tục</string>
+    <string name="btn_get_started">Bắt Đầu</string>
+    <string name="onboarding_image">Hình minh họa giới thiệu</string>
+    <string name="ad_space">Không gian quảng cáo</string>
+
+    <!-- Main App Strings -->
+    <string name="btn_start">Bắt Đầu</string>
+    <string name="add_time">Thêm Thời Gian</string>
+    <string name="advanced_mode">Chế Độ Nâng Cao</string>
+    <string name="back">Quay Lại</string>
+    <string name="custom_time_title">Thời Gian Tùy Chỉnh</string>
+    <string name="delay_bronstein">Trì Hoãn Bronstein</string>
+    <string name="edit">Chỉnh Sửa</string>
+    <string name="fullscreen_toggle">Chuyển Toàn Màn Hình</string>
+    <string name="game_in_time">Trò Chơi Theo Thời Gian</string>
+    <string name="increment_fischer">Tăng Fischer</string>
+    <string name="minutes">Phút</string>
+    <string name="moves">Nước Đi</string>
+
+    <!-- Additional Main Strings -->
+    <string name="base_time">Thời Gian Cơ Bản</string>
+    <string name="check_for_update">Kiểm Tra Cập Nhật</string>
+    <string name="cmp_setting">Cài Đặt CMP</string>
+    <string name="delete_stage_title">Xóa Giai Đoạn?</string>
+    <string name="feedback">Phản Hồi</string>
+    <string name="increment_time">Thời Gian Tăng</string>
+    <string name="increment_type">Loại Tăng Thời Gian</string>
+    <string name="language">Ngôn Ngữ</string>
+    <string name="language_title">Chọn Ngôn Ngữ</string>
+    <string name="moves_in_time">Nước Đi Theo Thời Gian</string>
+    <string name="moves_optional">Số Nước Đi (tùy chọn)</string>
+    <string name="music">Nhạc</string>
+    <string name="navigate_forward">Điều hướng tiến</string>
+    <string name="no">Không</string>
     <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="save">Save</string>
-    <string name="edit">Edit</string>
-    <string name="back">Back</string>
+    <string name="pause">Tạm Dừng</string>
+    <string name="player_one">Người Chơi Một</string>
+    <string name="player_two">Người Chơi Hai</string>
+    <string name="policy">Chính Sách Bảo Mật</string>
+    <string name="rate_5_star">Đánh Giá 5 Sao</string>
+    <string name="reset">Đặt Lại</string>
+    <string name="restore_defaults">Khôi Phục Mặc Định</string>
+    <string name="resume">Tiếp Tục</string>
+    <string name="same_as_player_one">Giống Người Chơi Một</string>
+    <string name="save">Lưu</string>
+    <string name="seconds">Giây</string>
+    <string name="setting">Cài Đặt</string>
+    <string name="settings_title">Cài Đặt</string>
+    <string name="share_to_friends">Chia Sẻ với Bạn Bè</string>
+    <string name="sound">Âm Thanh</string>
+    <string name="sound_fx">Hiệu Ứng Âm Thanh</string>
+    <string name="sound_toggle">Chuyển Âm Thanh</string>
+    <string name="stage">Giai Đoạn</string>
+    <string name="stage_add">Thêm Giai Đoạn</string>
+    <string name="stage_configuration">Cấu Hình Giai Đoạn</string>
+    <string name="stages">Giai Đoạn</string>
+    <string name="tap_to_start">Chạm để Bắt Đầu</string>
+    <string name="theme_color">Màu Chủ Đề</string>
+    <string name="time_controls_title">Điều Khiển Thời Gian</string>
+    <string name="time_summary">Tóm Tắt Thời Gian</string>
+    <string name="txt_empty">Trống</string>
+    <string name="yes">Có</string>
 
-    <string name="moves">Moves: %1$d</string>
-    <string name="start">Start</string>
-    <string name="pause">Pause</string>
-    <string name="resume">Resume</string>
-    <string name="reset">Reset</string>
-    <string name="add_time">Add Time</string>
-    <string name="sound">Sound</string>
-    <string name="player_one">PLAYER ONE</string>
-    <string name="player_two">PLAYER TWO</string>
-    <string name="tap_to_start">Tap Start to play</string>
-    <string name="time_summary">%1$d min | %2$d sec</string>
+    <!-- Language Names -->
+    <string name="lang_english">Tiếng Anh</string>
+    <string name="lang_french">Tiếng Pháp</string>
+    <string name="lang_hindi">Tiếng Hindi</string>
+    <string name="lang_indonesian">Tiếng Indonesia</string>
+    <string name="lang_korean">Tiếng Hàn</string>
+    <string name="lang_spanish">Tiếng Tây Ban Nha</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
 
-    <string name="time_controls_title">Time Controls</string>
-    <string name="new_custom_time">New Custom Time</string>
-    <string name="btn_start">Start</string>
+    <string name="delete_preset_confirm">Bạn có chắc chắn xóa cài đặt sẵn này?</string>
+    <string name="app_settings_title">Cài Đặt Ứng Dụng</string>
+    <string name="play">Chơi</string>
+    <string name="custom_time">Thời Gian Tùy Chỉnh</string>
+    <string name="custom_time_editor">Chỉnh Sửa Thời Gian Tùy Chỉnh</string>
+    <string name="reset_confirm">Đặt lại đồng hồ?</string>
 
-    <string name="custom_time_title">Custom Time</string>
-    <string name="stage_add">Add Stage</string>
-    <string name="stage">Stage %1$d</string>
-    <string name="minutes">Minutes</string>
-    <string name="seconds">Seconds</string>
-    <string name="increment_fischer">Fischer (increment)</string>
-    <string name="delay_bronstein">Bronstein (delay)</string>
-    <string name="moves_in_time">%1$d moves in %2$s</string>
-    <string name="game_in_time">Game in %1$s</string>
-    <string name="advanced_mode">Advanced Mode</string>
-
-    <string name="settings_title">App Settings</string>
-    <string name="theme_color">Theme Color</string>
-    <string name="sound_toggle">Sound</string>
-    <string name="fullscreen_toggle">Fullscreen</string>
-    <string name="restore_defaults">Restore default time settings</string>
-
-    <string name="setting">@string/settings_title</string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="txt_empty" />
-
-    <!-- Clock Style Chooser Strings (Vietnamese) -->
+    <!-- Clock Style Chooser Strings -->
     <string name="choose_style_title">Chọn kiểu đồng hồ</string>
-    <string name="clock_style_default">Default Clock</string>
-    <string name="clock_style_default_desc">Giao diện mặc định, tối giản, ổn định</string>
-    <string name="clock_style_anime">Anime Clock</string>
-    <string name="clock_style_anime_desc">Nhân vật anime, animation &amp; âm thanh</string>
+    <string name="clock_style_default">Đồng Hồ Mặc Định</string>
+    <string name="clock_style_default_desc">Giao diện cổ điển, tối giản, ổn định</string>
+    <string name="clock_style_anime">Đồng Hồ Anime</string>
+    <string name="clock_style_anime_desc">Nhân vật anime, hoạt hình và âm thanh</string>
     <string name="remember_choice">Nhớ lựa chọn của tôi</string>
 
-    <!-- Anime Character Names (Vietnamese) -->
+    <!-- Additional strings -->
+    <string name="adjust_time">Điều Chỉnh Thời Gian</string>
+    <string name="adjust_time_title">Điều Chỉnh Thời Gian</string>
+    <string name="cancel">Hủy</string>
+    <string name="hour">Giờ</string>
+    <string name="minute">Phút</string>
+    <string name="second">Giây</string>
+    <string name="save_time">Lưu Thời Gian</string>
+    <string name="moves_count">Nước Đi: %d</string>
+    <string name="new_custom_time">Thời Gian Tùy Chỉnh Mới</string>
+    <string name="presets">Cài Đặt Sẵn</string>
+    <string name="start">Bắt Đầu</string>
+    <string name="time_controls">Điều Khiển Thời Gian</string>
+
+    <string name="name">Tên</string>
+    <string name="time">Thời Gian</string>
+    <string name="title">Tiêu Đề Mặc Định</string>
+    <string name="subtitle">Phụ Đề Mặc Định</string>
+    <string name="preset_details">%d phút | %d giây</string>
+    <string name="delete">Xóa</string>
+    <string name="delete_confirm_message">Bạn có chắc chắn muốn xóa các cài đặt sẵn đã chọn?</string>
+
+    <!-- Anime Character Names -->
     <string name="character_knight">Hiệp Sĩ</string>
     <string name="character_assassin">Sát Thủ Bóng Tối</string>
     <string name="character_mage">Pháp Sư Pha Lê</string>
     <string name="character_warrior">Chiến Binh Sấm Sét</string>
+    <string name="character_naruto">Naruto</string>
+    <string name="character_sasuke">Sasuke</string>
+    <string name="character_goku">Goku</string>
+    <string name="character_luffy">Luffy</string>
 
-    <!-- Character Selection Screen (Vietnamese) -->
+    <!-- Character Selection Screen -->
     <string name="character_select_title">Chọn Nhân Vật</string>
-    <string name="btn_set_top">Đặt TOP</string>
-    <string name="btn_set_bottom">Đặt BOTTOM</string>
-    <string name="current_top_character">Người chơi TOP: %s</string>
-    <string name="current_bottom_character">Người chơi BOTTOM: %s</string>
-    <string name="character_set_top">TOP đã chọn %s</string>
-    <string name="character_set_bottom">BOTTOM đã chọn %s</string>
+    <string name="current_selection">Lựa Chọn Hiện Tại</string>
+    <string name="top_player_label">Người Chơi Trên:</string>
+    <string name="bottom_player_label">Người Chơi Dưới:</string>
+    <string name="play_now">Chơi Ngay</string>
+    <string name="btn_set_top">Đặt TRÊN</string>
+    <string name="btn_set_bottom">Đặt DƯỚI</string>
+    <string name="current_top_character">Người Chơi TRÊN: %s</string>
+    <string name="current_bottom_character">Người Chơi DƯỚI: %s</string>
+    <string name="character_set_top">TRÊN được đặt thành %s</string>
+    <string name="character_set_bottom">DƯỚI được đặt thành %s</string>
     <string name="choose_characters">Chọn Nhân Vật</string>
+    <string name="character_preview">Xem Trước Nhân Vật</string>
+
+    <string name="delete_stage_message">Bạn có chắc chắn muốn xóa giai đoạn này?</string>
+    <string name="cancel_delete">Hủy</string>
+    <string name="colon">:</string>
+
+    <!-- Stage Display Strings -->
+    <string name="final_stage">Giai Đoạn Cuối</string>
+    <string name="after_moves">Sau %d nước</string>
+    <string name="no_increment">Không tăng</string>
+    <string name="fischer_increment">Fischer %ds</string>
+    <string name="bronstein_increment">Bronstein %ds</string>
+    <string name="delay_increment">Trì hoãn %ds</string>
+
+    <string-array name="swatch_names">
+        <item>Xanh Lá</item>
+        <item>Xanh Dương</item>
+        <item>Cam</item>
+        <item>Xanh Ngọc</item>
+        <item>Khaki</item>
+        <item>Hồng Cá Hồi</item>
+    </string-array>
 </resources>

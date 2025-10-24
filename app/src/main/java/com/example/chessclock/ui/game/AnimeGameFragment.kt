@@ -1,5 +1,7 @@
 package com.example.chessclock.ui.game
 
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -22,7 +24,10 @@ import com.example.chessclock.ui.game.anime.Character
 import com.example.chessclock.ui.game.anime.CharacterRegistry
 import com.example.chessclock.ui.settings.SettingsStore
 import com.example.chessclock.ui.time.TimePresetStore
+import com.example.chessclock.ui.viewmodels.GameViewModel
+import com.example.chessclock.ui.viewmodels.Side
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -39,7 +44,9 @@ import androidx.appcompat.content.res.AppCompatResources
 class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
     private val vm: GameViewModel by activityViewModels()
 
+    private lateinit var topCharacterAvatar: ImageView
     private lateinit var topCharacterView: LottieAnimationView
+    private lateinit var bottomCharacterAvatar: ImageView
     private lateinit var bottomCharacterView: LottieAnimationView
 
     private lateinit var topCharacter: Character
@@ -52,8 +59,8 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
     private lateinit var tvTopPreset: TextView
     private lateinit var tvBottomPreset: TextView
 
-    private lateinit var panelTop: View
-    private lateinit var panelBottom: View
+    private lateinit var panelTop: MaterialCardView
+    private lateinit var panelBottom: MaterialCardView
     private lateinit var overlayTop: View
     private lateinit var overlayBottom: View
 
@@ -103,8 +110,8 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
         topCharacter = CharacterRegistry.get(characterSet.top)
         bottomCharacter = CharacterRegistry.get(characterSet.bottom)
 
-        Log.d("ANIME", "Top character: ${topCharacter.id}, idle=${topCharacter.lottieIdle}")
-        Log.d("ANIME", "Bottom character: ${bottomCharacter.id}, idle=${bottomCharacter.lottieIdle}")
+        Log.d("ANIME", "Top character: ${topCharacter.id}, avatar=${topCharacter.avatarRes}")
+        Log.d("ANIME", "Bottom character: ${bottomCharacter.id}, avatar=${bottomCharacter.avatarRes}")
 
         // Initialize from preset only once
         if (!vm.isInitialized()) {
@@ -131,11 +138,11 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
             Log.d("ANIME_START", "skip re-init: GameViewModel already initialized")
         }
 
-        // Set up initial idle animations
+        // Set up initial avatars (idle state)
         setupIdleAnimation(topCharacterView, topCharacter)
         setupIdleAnimation(bottomCharacterView, bottomCharacter)
 
-        Log.d("ANIME", "Idle animations set up")
+        Log.d("ANIME", "Avatars loaded for idle state")
 
         // Setup UI
         applyResponsiveVerticalPadding()
@@ -144,13 +151,16 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
         addPanelRipples()
         wireAdjustButtons()
         setupFragmentResultListener()
+        setupResetResultListener()
 
         // Observe GameViewModel state for turn changes and UI updates
         observeGameState()
     }
 
     private fun initializeViews(view: View) {
+        topCharacterAvatar = view.findViewById(R.id.topCharacterAvatar)
         topCharacterView = view.findViewById(R.id.topCharacterView)
+        bottomCharacterAvatar = view.findViewById(R.id.bottomCharacterAvatar)
         bottomCharacterView = view.findViewById(R.id.bottomCharacterView)
 
         tvTopTime = view.findViewById(R.id.tvTopTime)
@@ -201,6 +211,11 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
             findNavControllerSafely(R.id.action_animeGame_to_timeControls)
         }
         btnSound.setOnClickListener { vm.toggleSound() }
+
+        // Nút chọn nhân vật màu cam
+        view?.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnSelectCharacter)?.setOnClickListener {
+            findNavControllerSafely(R.id.action_animeGame_to_characterSelect)
+        }
     }
 
     private fun findNavControllerSafely(actionId: Int) {
@@ -208,18 +223,6 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
             findNavController().navigate(actionId)
         } catch (e: Exception) {
             Log.e("ANIME", "Navigation failed: ${e.message}")
-        }
-    }
-
-    private fun setupIdleAnimation(view: LottieAnimationView, character: Character) {
-        try {
-            Log.d("ANIME", "Setting animation: ${character.lottieIdle} for ${character.id}")
-            view.setAnimation(character.lottieIdle)
-            view.repeatCount = LottieDrawable.INFINITE
-            view.playAnimation()
-            Log.d("ANIME", "Animation playing for ${character.id}")
-        } catch (e: Exception) {
-            Log.e("ANIME", "Error setting animation for ${character.id}: ${e.message}", e)
         }
     }
 
@@ -272,23 +275,33 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
                 btnSound.setImageResource(if (st.isSoundOn) R.drawable.ic_volume_on else R.drawable.ic_volume_off)
 
                 // Handle turn changes for attack animations
+                // LOGIC: When a player presses to end their turn, they attack
+                // So we trigger animation for the PREVIOUS side (the one who just pressed)
                 val newRunningSide = st.running
                 val now = System.currentTimeMillis()
-                val shouldTrigger = newRunningSide != null &&
-                                   newRunningSide != lastRunningSide &&
+                val shouldTrigger = newRunningSide != lastRunningSide &&
                                    (now - lastTriggerTime) >= 50L
 
                 if (shouldTrigger) {
-                    lastRunningSide = newRunningSide
                     lastTriggerTime = now
 
-                    Log.d("ANIME", "turn -> ${newRunningSide.name}")
-
-                    when (newRunningSide) {
-                        Side.TOP -> triggerAttack(Side.TOP)
-                        Side.BOTTOM -> triggerAttack(Side.BOTTOM)
-                        else -> {}
+                    // Trigger attack for the side that JUST ENDED (the one who pressed)
+                    when (lastRunningSide) {
+                        Side.TOP -> {
+                            Log.d("ANIME", "TOP player pressed -> attack animation")
+                            triggerAttack(Side.TOP)
+                        }
+                        Side.BOTTOM -> {
+                            Log.d("ANIME", "BOTTOM player pressed -> attack animation")
+                            triggerAttack(Side.BOTTOM)
+                        }
+                        null -> {
+                            // First move - trigger for the side that's about to start
+                            Log.d("ANIME", "First move -> no attack yet")
+                        }
                     }
+
+                    lastRunningSide = newRunningSide
                 }
 
                 // Update sound manager based on state
@@ -336,6 +349,10 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
 
                 topAttackPlaying = true
 
+                // Hide avatar, show animation
+                topCharacterAvatar.isVisible = false
+                topCharacterView.isVisible = true
+
                 topCharacterView.cancelAnimation()
                 topCharacterView.setAnimation(topCharacter.lottieAttack)
                 topCharacterView.repeatCount = 0
@@ -344,16 +361,21 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
                     if (animator.animatedFraction >= 1.0f) {
                         topCharacterView.removeAllUpdateListeners()
                         topAttackPlaying = false
-                        setupIdleAnimation(topCharacterView, topCharacter)
+                        // Return to idle state (show avatar, hide animation)
+                        topCharacterView.isVisible = false
+                        topCharacterAvatar.isVisible = true
                     }
                 }
 
                 topCharacterView.playAnimation()
                 SoundManager.playSfx(topCharacter.sfxAttack)
 
+                // Stop bottom attack if playing
                 if (bottomAttackPlaying) {
                     bottomAttackPlaying = false
-                    setupIdleAnimation(bottomCharacterView, bottomCharacter)
+                    bottomCharacterView.cancelAnimation()
+                    bottomCharacterView.isVisible = false
+                    bottomCharacterAvatar.isVisible = true
                 }
             }
 
@@ -372,6 +394,10 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
 
                 bottomAttackPlaying = true
 
+                // Hide avatar, show animation
+                bottomCharacterAvatar.isVisible = false
+                bottomCharacterView.isVisible = true
+
                 bottomCharacterView.cancelAnimation()
                 bottomCharacterView.setAnimation(bottomCharacter.lottieAttack)
                 bottomCharacterView.repeatCount = 0
@@ -380,19 +406,41 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
                     if (animator.animatedFraction >= 1.0f) {
                         bottomCharacterView.removeAllUpdateListeners()
                         bottomAttackPlaying = false
-                        setupIdleAnimation(bottomCharacterView, bottomCharacter)
+                        // Return to idle state (show avatar, hide animation)
+                        bottomCharacterView.isVisible = false
+                        bottomCharacterAvatar.isVisible = true
                     }
                 }
 
                 bottomCharacterView.playAnimation()
                 SoundManager.playSfx(bottomCharacter.sfxAttack)
 
+                // Stop top attack if playing
                 if (topAttackPlaying) {
                     topAttackPlaying = false
-                    setupIdleAnimation(topCharacterView, topCharacter)
+                    topCharacterView.cancelAnimation()
+                    topCharacterView.isVisible = false
+                    topCharacterAvatar.isVisible = true
                 }
             }
         }
+    }
+
+    private fun setupIdleAnimation(view: LottieAnimationView, character: Character) {
+        // Set up initial state: show avatar (ImageView), hide animation (LottieAnimationView)
+        view.cancelAnimation()
+        view.isVisible = false
+
+        // Show avatar based on which character
+        if (character.id == topCharacter.id) {
+            topCharacterAvatar.setImageResource(character.avatarRes)
+            topCharacterAvatar.isVisible = true
+        } else {
+            bottomCharacterAvatar.setImageResource(character.avatarRes)
+            bottomCharacterAvatar.isVisible = true
+        }
+
+        Log.d("ANIME", "Showing avatar for ${character.id}")
     }
 
     private fun wirePanelClicks() {
@@ -433,13 +481,13 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
 
     private fun wireAdjustButtons() {
         btnAdjustTop.setOnClickListener {
-            val dialog = AdjustTimeDialog.newInstance(Side.TOP, vm.state.value.topMillis)
-            dialog.show(parentFragmentManager, "AdjustTimeDialog")
+            val dialog = TimeAdjustDialogFragment.newInstance(Side.TOP, vm.state.value.topMillis)
+            dialog.show(parentFragmentManager, "TimeAdjustDialog")
         }
 
         btnAdjustBottom.setOnClickListener {
-            val dialog = AdjustTimeDialog.newInstance(Side.BOTTOM, vm.state.value.bottomMillis)
-            dialog.show(parentFragmentManager, "AdjustTimeDialog")
+            val dialog = TimeAdjustDialogFragment.newInstance(Side.BOTTOM, vm.state.value.bottomMillis)
+            dialog.show(parentFragmentManager, "TimeAdjustDialog")
         }
     }
 
@@ -449,6 +497,15 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
             val millis = bundle.getLong("millis")
             val side = Side.valueOf(sideString)
             vm.setSideTime(side, millis)
+        }
+    }
+
+    private fun setupResetResultListener() {
+        parentFragmentManager.setFragmentResultListener("reset_confirm_result", viewLifecycleOwner) { _, bundle ->
+            val confirmed = bundle.getBoolean("confirmed", false)
+            if (confirmed) {
+                vm.reset()
+            }
         }
     }
 
@@ -466,21 +523,44 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
 
     private fun applyActivePanelColor(active: Side?) {
         val activeColor = requireContext().getColor(colorForThemeIndex(settingsStore.getThemeIndex()))
-        val inactiveColor = requireContext().getColor(R.color.cc_bg_gray)
+        val inactiveColor = requireContext().getColor(android.R.color.white)
+        val strokeColorActive = requireContext().getColor(android.R.color.white)
+        val strokeColorInactive = requireContext().getColor(android.R.color.darker_gray)
+
         when (active) {
             Side.TOP -> {
-                panelTop.setBackgroundColor(activeColor)
-                panelBottom.setBackgroundColor(inactiveColor)
+                panelTop.setCardBackgroundColor(activeColor)
+                panelTop.strokeColor = strokeColorActive
+                panelTop.strokeWidth = dpToPx(4)
+                panelBottom.setCardBackgroundColor(inactiveColor)
+                panelBottom.strokeColor = strokeColorInactive
+                panelBottom.strokeWidth = dpToPx(3)
             }
             Side.BOTTOM -> {
-                panelBottom.setBackgroundColor(activeColor)
-                panelTop.setBackgroundColor(inactiveColor)
+                panelBottom.setCardBackgroundColor(activeColor)
+                panelBottom.strokeColor = strokeColorActive
+                panelBottom.strokeWidth = dpToPx(4)
+                panelTop.setCardBackgroundColor(inactiveColor)
+                panelTop.strokeColor = strokeColorInactive
+                panelTop.strokeWidth = dpToPx(3)
             }
             null -> {
-                panelTop.setBackgroundColor(inactiveColor)
-                panelBottom.setBackgroundColor(inactiveColor)
+                panelTop.setCardBackgroundColor(inactiveColor)
+                panelTop.strokeColor = strokeColorInactive
+                panelTop.strokeWidth = dpToPx(3)
+                panelBottom.setCardBackgroundColor(inactiveColor)
+                panelBottom.strokeColor = strokeColorInactive
+                panelBottom.strokeWidth = dpToPx(3)
             }
         }
+    }
+
+    private fun dpToPx(dp: Int): Int {
+        return TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            dp.toFloat(),
+            resources.displayMetrics
+        ).toInt()
     }
 
     private fun colorForThemeIndex(index: Int): Int = when(index) {
@@ -502,12 +582,8 @@ class AnimeGameFragment : Fragment(R.layout.fragment_anime_game) {
 
     private fun showConfirmResetDialog() {
         if (!isAdded) return
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.reset)
-            .setMessage(R.string.reset_confirm)
-            .setPositiveButton(R.string.yes) { _, _ -> vm.reset() }
-            .setNegativeButton(R.string.no, null)
-            .show()
+        val dialog = ResetConfirmDialogFragment.newInstance()
+        dialog.show(parentFragmentManager, "ResetConfirmDialog")
     }
 
     override fun onResume() {

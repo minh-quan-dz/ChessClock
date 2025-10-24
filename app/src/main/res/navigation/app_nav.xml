@@ -42,6 +42,9 @@
         <action
             android:id="@+id/action_animeGame_to_customTime"
             app:destination="@id/customTimeEditorFragment" />
+        <action
+            android:id="@+id/action_animeGame_to_characterSelect"
+            app:destination="@id/characterSelectFragment" />
     </fragment>
 
     <fragment
@@ -63,7 +66,7 @@
     <fragment
         android:id="@+id/customTimeEditorFragment"
         android:name="com.example.chessclock.ui.time.editor.CustomTimeEditorFragment"
-        android:label="Custom Time Editor"
+        android:label="@string/custom_time_editor"
         tools:layout="@layout/empty_view">
         <action
             android:id="@+id/action_customTimeEditor_to_timeControls"
@@ -80,11 +83,20 @@
         android:id="@+id/appSettingsFragment"
         android:name="com.example.chessclock.ui.settings.AppSettingsFragment"
         android:label="App Settings"
-        tools:layout="@layout/empty_view">
+        tools:layout="@layout/fragment_app_settings">
         <action
             android:id="@+id/action_appSettings_to_characterSelect"
             app:destination="@id/characterSelectFragment" />
+        <action
+            android:id="@+id/action_appSettings_to_language"
+            app:destination="@id/languageFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.example.chessclock.ui.settings.LanguageFragment"
+        android:label="@string/language_title"
+        tools:layout="@layout/fragment_language" />
 
     <fragment
         android:id="@+id/characterSelectFragment"
@@ -95,6 +107,6 @@
     <fragment
         android:id="@+id/customTimeFragment"
         android:name="com.example.chessclock.ui.time.CustomTimeFragment"
-        android:label="Custom Time"
+        android:label="@string/custom_time"
         tools:layout="@layout/fragment_custom_time" />
 </navigation>

@@ -1,254 +1,297 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:layout_height="match_parent">
 
-    <FrameLayout
-        android:id="@+id/panelTop"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:rotation="180"
-        android:background="@drawable/panel_bg_selector"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/toolbarGame"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+    <!-- Background Image -->
+    <ImageView
+        android:id="@+id/backgroundImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/app_name" />
 
-        <!-- Top dots container -->
-        <LinearLayout
-            android:id="@+id/dotsTop"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:visibility="gone" />
+    <!-- Original Game Content -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        android:clipChildren="false">
 
-        <TextView
-            android:id="@+id/tvTopMoves"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="8dp"
-            android:text="Moves: 0"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="20sp"  />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panelTop"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="12dp"
+            android:rotation="180"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="4dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/toolbarGame"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/tvTopTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="25dp"
-            android:fontFamily="@font/font_semi_bold"
-            android:text="00:00"
-            android:textColor="@drawable/time_text_selector"
-            android:textSize="130sp"
-            android:textStyle="bold" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-        <ImageButton
-            android:id="@+id/btnAdjustTop"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="250dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="@string/adjust_time"
-            android:elevation="8dp"
-            android:focusable="true"
-            android:src="@drawable/ic_tune"
-            android:visibility="visible" />
-
-        <TextView
-            android:id="@+id/tvTopPreset"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|bottom"
-            android:layout_marginBottom="8dp"
-            android:text="3 min | 2 sec"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="20sp" />
-
-        <View
-            android:id="@+id/overlayTop"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/cc_bg_gray"
-            android:alpha="0.5"
-            android:visibility="gone"
-            android:clickable="false"
-            android:focusable="false" />
-    </FrameLayout>
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbarGame"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:background="@color/cc_toolbar_dark"
-        app:titleTextColor="@color/cc_white"
-        app:navigationIconTint="@color/cc_white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/panelTop"
-        app:layout_constraintBottom_toTopOf="@id/panelBottom">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
-
-            <LinearLayout
-                android:id="@+id/groupLeft"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageButton
-                    android:id="@+id/btnReset"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/reset"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_refresh" />
-
-                <ImageButton
-                    android:id="@+id/btnPlay"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="12dp"
-                    android:contentDescription="@string/play"
-                    android:src="@drawable/ic_play" />
-
-                <ImageButton
-                    android:id="@+id/btnPause"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="12dp"
-                    android:contentDescription="@string/pause"
-                    android:src="@drawable/ic_pause"
+                <!-- Top dots container -->
+                <LinearLayout
+                    android:id="@+id/dotsTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
                     android:visibility="gone" />
-            </LinearLayout>
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+                <TextView
+                    android:id="@+id/tvTopMoves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="16dp"
+                    android:text="Moves: 0"
+                    android:textColor="@color/cc_text_dark"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/font_regular" />
+
+                <TextView
+                    android:id="@+id/tvTopTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font_semi_bold"
+                    android:text="00:00"
+                    android:textColor="@drawable/time_text_selector"
+                    android:textSize="110sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <ImageButton
+                    android:id="@+id/btnAdjustTop"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/adjust_time"
+                    android:focusable="true"
+                    android:src="@drawable/ic_tune"
+                    android:padding="8dp"
+                    android:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/tvTopPreset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="16dp"
+                    android:text="3 min | 2 sec"
+                    android:textColor="@color/cc_text_dark"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/font_regular" />
+
+                <View
+                    android:id="@+id/overlayTop"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/cc_bg_gray"
+                    android:alpha="0.5"
+                    android:visibility="gone"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarGame"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            app:titleTextColor="@color/cc_white"
+            app:navigationIconTint="@color/cc_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/panelTop"
+            app:layout_constraintBottom_toTopOf="@id/panelBottom">
 
             <LinearLayout
-                android:id="@+id/groupRight"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
 
-                <ImageButton
-                    android:id="@+id/btnCustom"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="12dp"
-                    android:contentDescription="@string/custom_time"
-                    android:src="@drawable/ic_clock_edit" />
+                <LinearLayout
+                    android:id="@+id/groupLeft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                <ImageButton
-                    android:id="@+id/btnSound"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="12dp"
-                    android:contentDescription="@string/sound_toggle"
-                    android:src="@drawable/ic_volume_on" />
+                    <ImageButton
+                        android:id="@+id/btnReset"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/reset"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_refresh" />
+
+                    <ImageButton
+                        android:id="@+id/btnPlay"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="12dp"
+                        android:contentDescription="@string/play"
+                        android:src="@drawable/ic_play" />
+
+                    <ImageButton
+                        android:id="@+id/btnPause"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="12dp"
+                        android:contentDescription="@string/pause"
+                        android:src="@drawable/ic_pause"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:id="@+id/groupRight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageButton
+                        android:id="@+id/btnCustom"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="12dp"
+                        android:contentDescription="@string/custom_time"
+                        android:src="@drawable/ic_clock_edit" />
+
+                    <ImageButton
+                        android:id="@+id/btnSound"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="12dp"
+                        android:contentDescription="@string/sound_toggle"
+                        android:src="@drawable/ic_volume_on" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
-    </com.google.android.material.appbar.MaterialToolbar>
+        </com.google.android.material.appbar.MaterialToolbar>
 
-    <FrameLayout
-        android:id="@+id/panelBottom"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/panel_bg_selector"
-        app:layout_constraintTop_toBottomOf="@id/toolbarGame"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panelBottom"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="4dp"
+            app:layout_constraintTop_toBottomOf="@id/toolbarGame"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Bottom dots container -->
-        <LinearLayout
-            android:id="@+id/dotsBottom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:visibility="gone" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/tvBottomMoves"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginTop="8dp"
-            android:text="Moves: 0"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="20sp" />
+                <!-- Bottom dots container -->
+                <LinearLayout
+                    android:id="@+id/dotsBottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/tvBottomTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="25dp"
-            android:fontFamily="@font/font_semi_bold"
-            android:text="00:00"
-            android:textColor="@drawable/time_text_selector"
-            android:textSize="130sp"
-            android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvBottomMoves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="16dp"
+                    android:text="Moves: 0"
+                    android:textColor="@color/cc_text_dark"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/font_regular" />
 
-        <ImageButton
-            android:id="@+id/btnAdjustBottom"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="250dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="@string/adjust_time"
-            android:elevation="8dp"
-            android:focusable="true"
-            android:src="@drawable/ic_tune"
-            android:visibility="visible" />
+                <TextView
+                    android:id="@+id/tvBottomTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font_semi_bold"
+                    android:text="00:00"
+                    android:textColor="@drawable/time_text_selector"
+                    android:textSize="110sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
 
-        <TextView
-            android:id="@+id/tvBottomPreset"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|bottom"
-            android:layout_marginBottom="16dp"
-            android:text="3 min | 2 sec"
-            android:textColor="@color/cc_text_dark"
-            android:textSize="20sp" />
+                <ImageButton
+                    android:id="@+id/btnAdjustBottom"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/adjust_time"
+                    android:focusable="true"
+                    android:src="@drawable/ic_tune"
+                    android:padding="8dp"
+                    android:visibility="visible" />
 
-        <View
-            android:id="@+id/overlayBottom"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/cc_bg_gray"
-            android:alpha="0.5"
-            android:visibility="gone"
-            android:clickable="false"
-            android:focusable="false" />
-    </FrameLayout>
+                <TextView
+                    android:id="@+id/tvBottomPreset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="16dp"
+                    android:text="3 min | 2 sec"
+                    android:textColor="@color/cc_text_dark"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/font_regular" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <View
+                    android:id="@+id/overlayBottom"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/cc_bg_gray"
+                    android:alpha="0.5"
+                    android:visibility="gone"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

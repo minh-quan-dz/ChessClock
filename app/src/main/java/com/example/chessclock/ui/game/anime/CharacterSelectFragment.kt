@@ -26,8 +26,20 @@ class CharacterSelectFragment : Fragment(R.layout.fragment_character_select) {
         _binding = FragmentCharacterSelectBinding.bind(view)
         settingsStore = SettingsStore(requireContext())
 
+        setupToolbar()
         setupRecyclerView()
         displayCurrentSelection()
+    }
+
+    private fun setupToolbar() {
+        binding.toolbar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        // Xử lý nút Play Now - quay về màn game
+        binding.btnPlayNow.setOnClickListener {
+            findNavController().navigateUp()
+        }
     }
 
     private fun setupRecyclerView() {
@@ -81,4 +93,3 @@ class CharacterSelectFragment : Fragment(R.layout.fragment_character_select) {
         _binding = null
     }
 }
-

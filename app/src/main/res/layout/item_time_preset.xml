@@ -1,53 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="16dp"
-    android:gravity="center_vertical">
+    android:layout_marginBottom="8dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp">
 
-    <CheckBox
-        android:id="@+id/cbSelect"
-        android:layout_width="wrap_content"
+    <!-- Preset background template - preset_ex -->
+    <ImageView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone" />
+        android:src="@drawable/preset_ex"
+        android:scaleType="fitXY"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/app_name" />
 
-    <RadioButton
-        android:id="@+id/radio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+    <!-- Content overlay -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        <!-- Drag handle - ở góc trái (ẩn mặc định, hiện khi edit mode) -->
+        <ImageView
+            android:id="@+id/ivDragHandle"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="0dp"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:contentDescription="@string/edit"
+            android:visibility="gone"
+            android:alpha="0.6" />
 
+        <!-- Radio button - n��m trong vòng tròn của preset_ex -->
+
+        <!-- Checkbox for edit mode - ẩn mặc định -->
+        <RadioButton
+            android:id="@+id/radio"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="14dp"
+            android:button="@android:drawable/radiobutton_on_background"
+            android:buttonTint="#000000" />
+
+        <CheckBox
+            android:id="@+id/cbSelect"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp"
+            android:button="@drawable/cb_selector"
+            android:visibility="gone" />
+
+        <!-- Edit/Tick button - góc phải trên (khi edit mode) -->
+        <ImageButton
+            android:id="@+id/btnEdit"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginEnd="4dp"
+            android:layout_marginTop="4dp"
+            android:background="@android:color/transparent"
+            android:padding="2dp"
+            android:src="@drawable/tick_ic"
+            android:contentDescription="@string/edit"
+            android:visibility="gone"
+            android:scaleType="fitCenter" />
+
+        <!-- Tên preset - màu TRẮNG trên nền CAM (phần trên) -->
         <TextView
             android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/title"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_alignParentTop="true"
+            android:layout_toStartOf="@id/btnEdit"
+            android:layout_toEndOf="@id/ivDragHandle"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="8dp"
+            android:text="Preset 1"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/font_semi_bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
 
+        <!-- Thời gian - màu ĐEN trên nền TRẮNG (phần dưới) -->
         <TextView
             android:id="@+id/tvSubtitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/subtitle"
-            android:textSize="14sp" />
-    </LinearLayout>
+            android:layout_below="@id/tvTitle"
+            android:layout_toStartOf="@id/radio"
+            android:layout_toEndOf="@id/ivDragHandle"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="8dp"
+            android:text="1|0"
+            android:textSize="11sp"
+            android:textColor="#000000"
+            android:fontFamily="@font/font_regular"
+            android:maxLines="1"
+            android:ellipsize="end" />
 
-    <ImageButton
-        android:id="@+id/btnEdit"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@android:color/transparent"
-        android:padding="4dp"
-        android:src="@drawable/ic_edit"
-        android:contentDescription="@string/edit"
-        android:visibility="gone" />
-</LinearLayout>
+    </RelativeLayout>
+
+</FrameLayout>

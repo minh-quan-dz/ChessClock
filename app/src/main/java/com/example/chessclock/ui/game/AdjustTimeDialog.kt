@@ -7,6 +7,7 @@ import android.widget.NumberPicker
 import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.setFragmentResult
+import com.example.chessclock.ui.viewmodels.Side
 
 class AdjustTimeDialog : DialogFragment() {
 

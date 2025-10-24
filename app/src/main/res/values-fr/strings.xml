@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Horloge d\'Échecs</string>
+    <string name="adjust_time_title">Ajuster le Temps</string>
+    <string name="hour">Heure</string>
+    <string name="minute">Minute</string>
+    <string name="second">Seconde</string>
+    <string name="cancel">Annuler</string>
+    <string name="save_time">Enregistrer</string>
+    <string name="adjust_time">Ajuster le Temps</string>
+    <string name="time_controls">Contrôles de Temps</string>
+    <string name="new_custom_time">Nouveau Temps Personnalisé</string>
+    <string name="start">Démarrer</string>
+    <string name="moves_count">Coups: %d</string>
+    <string name="presets">Préréglages</string>
+    <string name="btn_start">Démarrer</string>
+    <string name="add_time">Ajouter du Temps</string>
+    <string name="advanced_mode">Mode Avancé</string>
+    <string name="back">Retour</string>
+    <string name="custom_time_title">Temps Personnalisé</string>
+    <string name="delay_bronstein">Délai Bronstein</string>
+    <string name="edit">Modifier</string>
+    <string name="fullscreen_toggle">Basculer Plein Écran</string>
+    <string name="game_in_time">Partie en Temps</string>
+    <string name="increment_fischer">Incrément Fischer</string>
+    <string name="minutes">Minutes</string>
+    <string name="moves">Coups</string>
+    <string name="moves_in_time">Coups en Temps</string>
+    <string name="no">Non</string>
+    <string name="ok">OK</string>
+    <string name="pause">Pause</string>
+    <string name="player_one">Joueur Un</string>
+    <string name="player_two">Joueur Deux</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="restore_defaults">Restaurer les Paramètres par Défaut</string>
+    <string name="resume">Reprendre</string>
+    <string name="save">Enregistrer</string>
+    <string name="seconds">Secondes</string>
+    <string name="setting">Paramètre</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="sound">Son</string>
+    <string name="sound_toggle">Basculer le Son</string>
+    <string name="stage">Étape</string>
+    <string name="stage_add">Ajouter une Étape</string>
+    <string name="stages">Étapes</string>
+    <string name="same_as_player_one">Identique au Joueur Un</string>
+    <string name="tap_to_start">Appuyez pour Commencer</string>
+    <string name="theme_color">Couleur du Thème</string>
+    <string name="time_controls_title">Contrôles de Temps</string>
+    <string name="time_summary">Résumé du Temps</string>
+    <string name="txt_empty">Vide</string>
+    <string name="yes">Oui</string>
+    <string name="name">Nom</string>
+    <string name="time">Temps</string>
+    <string name="title">Titre par Défaut</string>
+    <string name="subtitle">Sous-titre par Défaut</string>
+    <string name="preset_details">%d min | %d sec</string>
+    <string name="delete">Supprimer</string>
+    <string name="delete_confirm_message">Êtes-vous sûr de vouloir supprimer les préréglages sélectionnés?</string>
+    <string name="delete_preset_confirm">Êtes-vous sûr de supprimer ce préréglage?</string>
+    <string name="app_settings_title">Paramètres de l\'Application</string>
+    <string name="play">Jouer</string>
+    <string name="custom_time">Temps Personnalisé</string>
+    <string name="reset_confirm">Réinitialiser l\'horloge?</string>
+
+    <!-- Clock Style Chooser Strings -->
+    <string name="choose_style_title">Choisir le style d\'horloge</string>
+    <string name="clock_style_default">Horloge par Défaut</string>
+    <string name="clock_style_default_desc">Interface classique, minimaliste et stable</string>
+    <string name="clock_style_anime">Horloge Anime</string>
+    <string name="clock_style_anime_desc">Personnages anime, animations et sons</string>
+    <string name="remember_choice">Se souvenir de mon choix</string>
+
+    <!-- Anime Character Names -->
+    <string name="character_knight">Chevalier</string>
+    <string name="character_assassin">Assassin de l\'Ombre</string>
+    <string name="character_mage">Mage de Cristal</string>
+    <string name="character_warrior">Guerrier du Tonnerre</string>
+    <string name="character_naruto">Naruto</string>
+    <string name="character_sasuke">Sasuke</string>
+    <string name="character_goku">Goku</string>
+    <string name="character_luffy">Luffy</string>
+
+    <!-- Character Selection Screen -->
+    <string name="character_select_title">Sélectionner les Personnages</string>
+    <string name="current_selection">Sélection Actuelle</string>
+    <string name="top_player_label">Joueur du Haut:</string>
+    <string name="bottom_player_label">Joueur du Bas:</string>
+    <string name="play_now">Jouer Maintenant</string>
+    <string name="btn_set_top">Définir HAUT</string>
+    <string name="btn_set_bottom">Définir BAS</string>
+    <string name="current_top_character">Joueur HAUT: %s</string>
+    <string name="current_bottom_character">Joueur BAS: %s</string>
+    <string name="character_set_top">HAUT défini sur %s</string>
+    <string name="character_set_bottom">BAS défini sur %s</string>
+    <string name="choose_characters">Choisir les Personnages</string>
+
+    <!-- App Settings Screen Strings -->
+    <string name="music">Musique</string>
+    <string name="sound_fx">Effets Sonores</string>
+    <string name="language">Langue</string>
+    <string name="share_to_friends">Partager avec des Amis</string>
+    <string name="rate_5_star">Noter 5 Étoiles</string>
+    <string name="feedback">Commentaires</string>
+    <string name="policy">Politique</string>
+    <string name="cmp_setting">Paramètre CMP</string>
+    <string name="check_for_update">Vérifier les Mises à Jour</string>
+    <string name="navigate_forward">Naviguer vers l\'avant</string>
+
+    <!-- Language Selection Strings -->
+    <string name="language_title">Langue</string>
+    <string name="lang_english">Anglais</string>
+    <string name="lang_spanish">Espagnol</string>
+    <string name="lang_french">Français</string>
+    <string name="lang_indonesian">Indonésien</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_vietnamese">Vietnamien</string>
+    <string name="lang_korean">Coréen</string>
+
+    <!-- Stage Editor Dialog Strings -->
+    <string name="stage_configuration">Configuration de l\'Étape</string>
+    <string name="moves_optional">Coups (facultatif)</string>
+    <string name="base_time">Temps de Base</string>
+    <string name="increment_type">Type d\'Incrément</string>
+    <string name="increment_time">Temps d\'Incrément</string>
+    <string name="delete_stage_title">Supprimer l\'Étape?</string>
+    <string name="delete_stage_message">Êtes-vous sûr de vouloir supprimer cette étape?</string>
+    <string name="cancel_delete">Annuler</string>
+    <string name="colon">:</string>
+    <string name="custom_time_editor">Éditeur de Temps Personnalisé</string>
+
+    <!-- Stage Display Strings -->
+    <string name="final_stage">Étape Finale</string>
+    <string name="after_moves">Après %d coups</string>
+    <string name="no_increment">Pas d\'incrément</string>
+    <string name="fischer_increment">Fischer %ds</string>
+    <string name="bronstein_increment">Bronstein %ds</string>
+    <string name="delay_increment">Délai %ds</string>
+
+    <string-array name="swatch_names">
+        <item>Vert</item>
+        <item>Bleu</item>
+        <item>Orange</item>
+        <item>Turquoise</item>
+        <item>Kaki</item>
+        <item>Saumon</item>
+    </string-array>
+</resources>
